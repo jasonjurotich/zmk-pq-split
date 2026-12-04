@@ -1,0 +1,83 @@
+diff --git a/app/module/drivers/sensor/battery/battery_common.c b/app/module/drivers/sensor/battery/battery_common.c
+index 9afe2d5..50a096b 100644
+--- a/app/module/drivers/sensor/battery/battery_common.c
++++ b/app/module/drivers/sensor/battery/battery_common.c
+@@ -6,6 +6,7 @@
+ 
+ #include <errno.h>
+ #include <zephyr/drivers/sensor.h>
++#include <zephyr/sys/util.h>
+ 
+ #include "battery_common.h"
+ 
+@@ -30,14 +31,30 @@ int battery_channel_get(const struct battery_value *value, enum sensor_channel c
+ }
+ 
+ uint8_t lithium_ion_mv_to_pct(int16_t bat_mv) {
+-    // Simple linear approximation of a battery based off adafruit's discharge graph:
+-    // https://learn.adafruit.com/li-ion-and-lipoly-batteries/voltages
+-
+-    if (bat_mv >= 4200) {
++    /*
++     * zmk-ble-midi patch: typical single-cell LiPo open-circuit discharge curve
++     * (light load, as on an nRF52 keyboard), linearly interpolated. Replaces
++     * ZMK's straight line 3450..4200 mV, which reads ~10 points too HIGH near
++     * empty (3.6 V showed 21%) and a bit low near full.
++     */
++    static const struct {
++        int16_t mv;
++        uint8_t pct;
++    } curve[] = {
++        {4200, 100}, {4150, 95}, {4110, 90}, {4080, 85}, {4020, 80}, {3980, 75}, {3950, 70},
++        {3910, 65},  {3870, 60}, {3850, 55}, {3840, 50}, {3820, 45}, {3800, 40}, {3790, 35},
++        {3770, 30},  {3750, 25}, {3730, 20}, {3710, 15}, {3690, 10}, {3610, 5},  {3400, 0},
++    };
++
++    if (bat_mv >= curve[0].mv) {
+         return 100;
+-    } else if (bat_mv <= 3450) {
+-        return 0;
+     }
+-
+-    return bat_mv * 2 / 15 - 459;
++    for (size_t i = 1; i < ARRAY_SIZE(curve); i++) {
++        if (bat_mv >= curve[i].mv) {
++            int32_t span_mv = curve[i - 1].mv - curve[i].mv;
++            int32_t span_pct = curve[i - 1].pct - curve[i].pct;
++            return curve[i].pct + (uint8_t)(((bat_mv - curve[i].mv) * span_pct) / span_mv);
++        }
++    }
++    return 0;
+ }
+\ No newline at end of file
+diff --git a/app/module/drivers/sensor/battery/battery_nrf_vddh.c b/app/module/drivers/sensor/battery/battery_nrf_vddh.c
+index 32c7c61..8b1e023 100644
+--- a/app/module/drivers/sensor/battery/battery_nrf_vddh.c
++++ b/app/module/drivers/sensor/battery/battery_nrf_vddh.c
+@@ -9,6 +9,8 @@
+ 
+ #define DT_DRV_COMPAT zmk_battery_nrf_vddh
+ 
++#include <stdlib.h>
++
+ #include <zephyr/device.h>
+ #include <zephyr/devicetree.h>
+ #include <zephyr/drivers/adc.h>
+@@ -55,7 +57,16 @@ static int vddh_sample_fetch(const struct device *dev, enum sensor_channel chan)
+         return rc;
+     }
+ 
+-    drv_data->value.millivolts = val * VDDHDIV;
++    /* zmk-ble-midi patch: exponential moving average (1/4 new sample) so a
++     * single reading taken while the radio pulls a burst of current does not
++     * make the percentage jump. The first sample is taken as-is, and so is any
++     * sample more than 150 mV away from the average (USB plugged in or pulled
++     * out: the real level shows at the next reading instead of ~20 min later;
++     * radio-burst dips are far smaller). */
++    static int32_t avg_mv;
++    int32_t mv = val * VDDHDIV;
++    avg_mv = (avg_mv == 0 || abs(mv - avg_mv) > 150) ? mv : (avg_mv * 3 + mv) / 4;
++    drv_data->value.millivolts = avg_mv;
+     drv_data->value.state_of_charge = lithium_ion_mv_to_pct(drv_data->value.millivolts);
+ 
+     LOG_DBG("ADC raw %d ~ %d mV => %d%%", drv_data->value.adc_raw, drv_data->value.millivolts,

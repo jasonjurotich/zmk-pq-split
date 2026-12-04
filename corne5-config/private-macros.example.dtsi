@@ -1,0 +1,12 @@
+/* Template for private-macros.dtsi (gitignored). Replace the bindings with the
+   real M6/M7 key sequences locally; never commit the real file. */
+        m6: macro_m6 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&none>;
+        };
+        m7: macro_m7 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&none>;
+        };

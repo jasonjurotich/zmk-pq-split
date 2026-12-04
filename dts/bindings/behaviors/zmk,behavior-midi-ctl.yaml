@@ -1,0 +1,7 @@
+description: |
+  MIDI octave/transpose control (QMK MI_OCT_*, MI_OCTU/D, MI_TRNS_*, MI_TRNSU/D).
+  param1 = command, param2 = value; constants in dt-bindings/zmk/midi.h.
+
+compatible: "zmk,behavior-midi-ctl"
+
+include: two_param.yaml

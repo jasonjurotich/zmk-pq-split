@@ -1,0 +1,12 @@
+[package]
+name = "midi-listen"
+version = "0.1.0"
+edition = "2024"
+description = "Print every MIDI message from all CoreMIDI inputs, with arrival time"
+
+[dependencies]
+midir = "0.11.1"
+jiff = "0.2"
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-core-bluetooth = "0.3"

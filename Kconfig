@@ -1,0 +1,111 @@
+config ZMK_BLE_MIDI
+    bool "Send MIDI over Bluetooth LE (BLE-MIDI service)"
+    default y
+    depends on ZMK_BLE
+    select BLE_MIDI
+
+if ZMK_BLE_MIDI
+
+config ZMK_BLE_MIDI_CHANNEL
+    int "MIDI channel (1-16) used by &midi"
+    range 1 16
+    default 1
+
+config ZMK_BLE_MIDI_VELOCITY
+    int "Note On velocity (1-127) used by &midi"
+    range 1 127
+    default 100
+
+config ZMK_BLE_MIDI_TIMING_LOG
+    bool "Log key-event -> BLE-sent time per note, and every conn param change"
+    default n
+
+config ZMK_BLE_MIDI_REJECT_SLOW_PARAMS
+    bool "Experiment: reject host conn-param requests slower than BT_PERIPHERAL_PREF_MAX_INT"
+    depends on ZMK_BLE_MIDI_TIMING_LOG
+    default n
+
+config ZMK_USB_MIDI
+    bool "Also send MIDI over USB (USB-MIDI 1.0 class) when USB is the active output"
+    depends on ZMK_USB
+    default n
+    help
+      Adds a USB-MIDI interface next to ZMK's USB HID interface (legacy Zephyr
+      USB device stack). When ZMK's selected endpoint is USB and the host has
+      configured the device, &midi and &chord send over USB; otherwise they
+      send BLE-MIDI as before. Meant for the dongle (split central on USB).
+
+config ZMK_USB_MIDI_QUEUE_SIZE
+    int "USB-MIDI event packets (4 bytes each) queued while the IN endpoint is busy"
+    depends on ZMK_USB_MIDI
+    default 64
+
+config ZMK_USB_MIDI_BATTERY
+    bool "Answer a SysEx request on the USB MIDI port with both halves' battery levels"
+    depends on ZMK_USB_MIDI && ZMK_SPLIT_ROLE_CENTRAL && ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
+    default y
+    help
+      For the dongle on USB: the Mac shows no battery for a wired keyboard.
+      Read it with tools/midi-listen's `zmk-battery`. See src/battery_sysex.c.
+
+config ZMK_BEHAVIOR_MIDI_NOTE
+    bool
+    default y
+    depends on DT_HAS_ZMK_BEHAVIOR_MIDI_NOTE_ENABLED
+
+config ZMK_BEHAVIOR_MIDI_CTL
+    bool
+    default y
+    depends on DT_HAS_ZMK_BEHAVIOR_MIDI_CTL_ENABLED
+
+config ZMK_BEHAVIOR_MIDI_CHORD
+    bool
+    default y
+    depends on DT_HAS_ZMK_BEHAVIOR_MIDI_CHORD_ENABLED
+
+config ZMK_BLE_MIDI_CHORD_LEGATO_MS
+    int "&chord legato window (QMK chords.c CHORD_LEGATO_MS)"
+    depends on ZMK_BEHAVIOR_MIDI_CHORD
+    default 300
+
+endif
+
+config ZMK_PQLINK
+    bool "Post-quantum encryption layer on the split link (pqlink, see PQLINK.md)"
+    default y
+    depends on ZMK_SPLIT_BLE
+    depends on !ZMK_INPUT_SPLIT && !ZMK_SPLIT_PERIPHERAL_HID_INDICATORS
+    select CSPRNG_ENABLED
+    help
+      Every split message (key positions, behavior runs, layout selection)
+      is sealed with AES-256-GCM under keys from a fresh hybrid
+      ML-KEM-768 + X25519 exchange on each connection (HKDF-SHA-384).
+      Owner rule 2026-12-04: nothing with encryption ships without
+      post-quantum crypto. Halves and central must all have it: a central
+      ignores a half without it. Input split, sensors and HID indicators
+      are not wrapped yet, so they are refused at build time.
+
+config ZMK_PQLINK_STACK_SIZE
+    int "Stack of the pqlink work queue (ML-KEM-768 runs here)"
+    depends on ZMK_PQLINK
+    default 49152
+    help
+      2026-12-04: 32 KB overflowed on hardware (ML-KEM-768 frames of
+      15.5 + 13.9 + 10.9 + 6 KB on one call chain; the Mac measured only
+      20 KB). THREAD_ANALYZER on the test pair, same day: central 38,040 B
+      (keygen + decapsulate), half 33,272 B (encapsulate). 48 KB = 25 % spare.
+
+config ZMK_PQLINK_TEST_ISOLATED
+    bool "Test build: own split service UUID, so it never pairs with the real keyboard"
+    depends on ZMK_PQLINK
+
+# AES-256-GCM seal/open runs inside ZMK's own threads (BT RX, system work
+# queue, split run queue 512 B, peripheral notify queue 756 B): their stock
+# stacks are smaller than one AES-256-GCM call (~1.1 KB frame + key schedule)
+# and overflowed on 2026-12-04, hanging the XIAO.
+# configdefault only wins where no earlier default exists: it works for
+# BT_RX_STACK_SIZE; the other three are set in corne5-config/corne.conf.
+if ZMK_PQLINK
+configdefault BT_RX_STACK_SIZE
+    default 4096
+endif

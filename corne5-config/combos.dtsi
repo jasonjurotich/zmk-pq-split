@@ -1,0 +1,43 @@
+/*
+ * The 3 Vial combos. Vial stores combos by KEYCODE; ZMK needs key POSITIONS,
+ * so each one is pinned to the positions where both keycodes sit, on every
+ * layer that has them both (Nov 28 .vil). COMBO_TERM 50 ms (QMK setting 2).
+ *
+ * Thumb positions on THIS board: left outer/middle/inner = 38/37/36, right
+ * outer/middle/inner = 39/40/41 (measured 2026-11-21). Since the Nov 28 .vil
+ * every layer uses the same rule: .vil (3,3) -> 36, (3,4) -> 37, (3,5) -> 38;
+ * (7,3) -> 41, (7,4) -> 40, (7,5) -> 39. Left outer thumb = TO(0) on 7, 8, 9.
+ */
+
+/ {
+    combos {
+        compatible = "zmk,combos";
+
+        /* Combo 0: TO(8) + TO(0) -> USER27 (CH_PANIC, chord engine all-notes-off).
+         * Both keys sit on layers 7 and 9: TO(0) = left outer (38), TO(8) =
+         * right outer (39). Like QMK, the combo replaces both keys: no layer
+         * change, only the panic. */
+        combo_chord_panic {
+            timeout-ms = <50>;
+            key-positions = <38 39>;
+            layers = <L_NOTES L_CHORD>;
+            bindings = <&chord CH_PANIC>;
+        };
+
+        /* Combo 1: MI_G + MI_A -> TO(0). Layer 7 left thumbs: MI_G = inner (36), MI_A = middle (37). */
+        combo_notes_exit {
+            timeout-ms = <50>;
+            key-positions = <36 37>;
+            layers = <L_NOTES>;
+            bindings = <&to L_BASE>;
+        };
+
+        /* Combo 2: MI_F_3 + MI_G_3 -> TO(8). Layer 7 right thumbs: MI_F_3 = middle (40), MI_G_3 = inner (41). */
+        combo_notes_to_transpose {
+            timeout-ms = <50>;
+            key-positions = <40 41>;
+            layers = <L_NOTES>;
+            bindings = <&to L_TRANSPOSE>;
+        };
+    };
+};

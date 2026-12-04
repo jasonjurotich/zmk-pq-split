@@ -1,0 +1,5 @@
+description: Send a MIDI note over BLE-MIDI (press = Note On, release = Note Off)
+
+compatible: "zmk,behavior-midi-note"
+
+include: one_param.yaml

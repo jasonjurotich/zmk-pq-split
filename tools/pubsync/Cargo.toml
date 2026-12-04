@@ -1,0 +1,13 @@
+[package]
+name = "zmk-pubsync"
+version = "0.1.0"
+edition = "2024"
+description = "Publish snapshots of the private zmk-ble-midi repo to the public jasonjurotich/zmk-pq-split (secret-scanned, no history)"
+publish = false
+
+[[bin]]
+name = "zmk-pubsync"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"

@@ -1,0 +1,54 @@
+# XIAO MIDI bridge options
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "XIAO BLE-MIDI to USB MIDI bridge"
+
+menu "XIAO MIDI bridge"
+
+config BRIDGE_LOG
+	bool "Debug build: USB CDC-ACM log port next to USB MIDI"
+	help
+	  Marker for the logging variant. Do not set it alone: build with
+	  -DEXTRA_CONF_FILE=log.conf, which turns this on together with
+	  LOG, SERIAL, CONSOLE and the CDC-ACM class. The release build
+	  leaves it off so the USB device is MIDI only.
+
+config BRIDGE_CLEAR_BONDS_ON_BOOT
+	bool "Erase the stored keyboard bond at every boot"
+	help
+	  The XIAO has no user button, so this is the way to forget the
+	  paired keyboard: flash a build with this on, let it boot once,
+	  then flash the normal build again. (A keyboard that cleared its
+	  own side is re-paired automatically without this.)
+
+config BRIDGE_CONN_INTERVAL
+	int "BLE connection interval in 1.25 ms units"
+	range 6 3200
+	default 6
+	help
+	  6 = 7.5 ms, the Bluetooth LE minimum. Used for the first
+	  connection and forced on every parameter request from the keyboard.
+
+config BRIDGE_USB_VID
+	hex "USB vendor ID"
+	default 0x1209
+	help
+	  0x1209 = pid.codes. 0x0001/0x0002 below are its test PIDs, fine for
+	  a private device.
+
+config BRIDGE_USB_PID
+	hex "USB product ID"
+	default 0x0002 if BRIDGE_LOG
+	default 0x0001
+
+config BRIDGE_USB_MANUFACTURER
+	string "USB manufacturer string"
+	default "zmk-ble-midi"
+
+config BRIDGE_USB_PRODUCT
+	string "USB product string (the MIDI device name on the Mac)"
+	default "XIAO MIDI Bridge"
+
+endmenu
+
+source "Kconfig.zephyr"
