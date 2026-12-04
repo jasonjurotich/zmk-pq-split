@@ -1,0 +1,16 @@
+/*
+ * HALVES in dongle mode only (-DEXTRA_DTC_OVERLAY_FILE, see DONGLE.md).
+ * The nice!nano v2 switches its VCC pin with P0.13 (high = on). This board has
+ * no RGB/OLED, so VCC stays OFF: drop ZMK's ext-power node and hold P0.13 low.
+ */
+/ {
+    /delete-node/ EXT_POWER;
+};
+
+&gpio0 {
+    vcc_off: vcc-off-hog {
+        gpio-hog;
+        gpios = <13 GPIO_ACTIVE_HIGH>;
+        output-low;
+    };
+};

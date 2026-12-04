@@ -1,0 +1,7 @@
+description: |
+  One-key MIDI chords (port of the QMK Sweep chords.c): roots, held chord-type
+  and bass modifiers, panic. param1 = chords.h enum index (CH_* in dt-bindings/zmk/midi.h).
+
+compatible: "zmk,behavior-midi-chord"
+
+include: one_param.yaml

@@ -1,0 +1,14 @@
+# Build output. The ZMK west workspace lives OUTSIDE this repo.
+# (Do not ignore zephyr/: a ZMK module needs zephyr/module.yml.)
+/build/
+/.west/
+*.uf2
+*.hex
+*.bin
+*.elf
+.env
+# secret macro strings (M6/M7)
+corne5-config/private-macros.dtsi
+
+# Rust tool builds (tools/*)
+target/

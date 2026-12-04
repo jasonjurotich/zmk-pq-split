@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Battery + link diagnostics of both Corne halves every 5 min (dongle mode).
+     launchd keeps running it after any Claude/terminal session ends; after Mac
+     sleep it runs once on wake (missed intervals coalesce).
+     Install (Nushell):
+       cp tools/launchd/com.jasonjurotich.zmk-battery-log.plist ~/Library/LaunchAgents/
+       launchctl bootstrap $"gui/(id -u)" ~/Library/LaunchAgents/com.jasonjurotich.zmk-battery-log.plist
+     Remove:
+       launchctl bootout $"gui/(id -u)/com.jasonjurotich.zmk-battery-log"
+     Output: ~/Documents/zmk-workspace/battery-diag.csv  (see BATTERY_INVESTIGATION.md) -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.jasonjurotich.zmk-battery-log</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/jasonjurotich/.cargo/bin/zmk-battery-log</string>
+  </array>
+  <key>StartInterval</key><integer>300</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardErrorPath</key><string>/Users/jasonjurotich/Documents/zmk-workspace/battery-diag.err</string>
+</dict>
+</plist>

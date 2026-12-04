@@ -1,0 +1,31 @@
+/*
+ * One-key BLE-MIDI test on the old Corne LEFT half, standalone (no split).
+ * 5-column board (outer column pos 0/12/24 absent): Q=BT profile 0 (Mac),
+ * W=profile 1 (iPhone), E=clear current profile.
+ * Every other key plays its own note: position N = 48+N.
+ * Left-half keys are positions 0-5, 12-17, 24-29, 36-38.
+ */
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/bt.h>
+
+/ {
+    behaviors {
+        midi: midi_note {
+            compatible = "zmk,behavior-midi-note";
+            #binding-cells = <1>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+        midi_layer {
+            display-name = "MIDI";
+            bindings = <
+                &none &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_CLR &midi 52 &midi 53 &midi 54 &midi 55 &midi 56 &midi 57 &midi 58 &midi 59
+                &midi 60 &midi 61 &midi 62 &midi 63 &midi 64 &midi 65 &midi 66 &midi 67 &midi 68 &midi 69 &midi 70 &midi 71
+                &midi 72 &midi 73 &midi 74 &midi 75 &midi 76 &midi 77 &midi 78 &midi 79 &midi 80 &midi 81 &midi 82 &midi 83
+                &midi 84 &midi 85 &midi 86 &midi 87 &midi 88 &midi 89
+            >;
+        };
+    };
+};

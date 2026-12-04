@@ -1,0 +1,29 @@
+[package]
+name = "pqlink"
+version = "0.1.0"
+edition = "2024"
+description = "Post-quantum encryption layer for the ZMK split link (halves <-> central): hybrid ML-KEM-768 + X25519 + pre-shared key, HKDF-SHA-384, AES-256-GCM"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+doctest = false
+
+[dependencies]
+ml-kem = { version = "0.3", default-features = false, features = ["zeroize"] }
+x25519-dalek = { version = "3", default-features = false, features = ["static_secrets", "zeroize"] }
+aes-gcm = { version = "0.11", default-features = false, features = ["aes"] }
+hkdf = { version = "0.13", default-features = false }
+sha2 = { version = "0.11", default-features = false }
+zeroize = { version = "1", default-features = false }
+rand_core = { version = "*", default-features = false }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+debug = false
+
+[profile.dev]
+panic = "abort"

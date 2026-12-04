@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Publish what is pushed to this private repo (main, dongle) to the public
+     jasonjurotich/zmk-pq-split every 5 min: tracked files only, gitleaks +
+     private .env scan, no history (tools/pubsync/src/main.rs).
+     Build: cargo install --path tools/pubsync
+     Install (Nushell):
+       cp tools/launchd/com.jasonjurotich.zmk-pubsync.plist ~/Library/LaunchAgents/
+       launchctl bootstrap $"gui/(id -u)" ~/Library/LaunchAgents/com.jasonjurotich.zmk-pubsync.plist
+     Remove:
+       launchctl bootout $"gui/(id -u)/com.jasonjurotich.zmk-pubsync"
+     Log: ~/Documents/zmk-workspace/pubsync.log -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.jasonjurotich.zmk-pubsync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/jasonjurotich/.cargo/bin/zmk-pubsync</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>StartInterval</key><integer>300</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardErrorPath</key><string>/Users/jasonjurotich/Documents/zmk-workspace/pubsync.err</string>
+</dict>
+</plist>

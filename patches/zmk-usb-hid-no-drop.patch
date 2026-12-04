@@ -1,0 +1,39 @@
+diff --git a/app/src/usb_hid.c b/app/src/usb_hid.c
+index 9adc7db..b61e839 100644
+--- a/app/src/usb_hid.c
++++ b/app/src/usb_hid.c
+@@ -193,16 +193,28 @@ static int zmk_usb_hid_send_report(const uint8_t *report, size_t len) {
+     case USB_DC_DISCONNECTED:
+     case USB_DC_UNKNOWN:
+         return -ENODEV;
+-    default:
+-        k_sem_take(&hid_sem, K_MSEC(30));
+-        int err = hid_int_ep_write(hid_dev, report, len, NULL);
+-
++    default: {
++        /* zmk-ble-midi patch: never drop a report. Upstream waits 30 ms for the
++         * previous report to be picked up and then writes once; if the endpoint
++         * is still busy the report is thrown away (a lost key press = a missing
++         * letter in a macro). Retry until it is accepted (max ~1 s). */
++        int err = -EAGAIN;
++        for (int attempt = 0; attempt < 30 && err == -EAGAIN; attempt++) {
++            k_sem_take(&hid_sem, K_MSEC(30));
++            err = hid_int_ep_write(hid_dev, report, len, NULL);
++            if (err) {
++                k_sem_give(&hid_sem);
++            }
++            if (err == -EAGAIN) {
++                k_sleep(K_MSEC(1));
++            }
++        }
+         if (err) {
+-            k_sem_give(&hid_sem);
++            LOG_WRN("USB HID report dropped after retries: %d", err);
+         }
+-
+         return err;
+     }
++    }
+ }
+ 
+ int zmk_usb_hid_send_keyboard_report(void) {

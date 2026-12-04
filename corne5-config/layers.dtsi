@@ -1,0 +1,185 @@
+/*
+ * The 16 layers. Rows are written left-to-right as the board is seen:
+ * left outer col .. left inner col | right inner col .. right outer col.
+ * Vial stores the RIGHT half outer-first, so every right-hand row here is the
+ * .vil row reversed (checked key by key, see PORT_NOTES.md "Self-check").
+ */
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        base {
+            display-name = "Base";
+            bindings = <
+&none  &kp Q          &lt L_SEL W   &mt LSHFT E   &kp R         &kp T         &kp Y         &kp U         &mt LSHFT I     &kp O         &kp P         &none
+&none  &lt L_MEDIA A  &lt L_MOUSE S &lt L_NUM D   &lt L_SYM F   &kp G         &kp H         &lt L_SYM J   &lt L_NUM K     &lt L_MOUSE L &lt L_MEDIA RET &none
+&none  &mt LCTRL Z    &lt L_NAV2 X  &lt L_MOUSE C &mt LALT V    &kp B         &kp N         &mt LALT M    &mt RCTRL COMMA &lt L_NAV2 DOT &mt RGUI BSPC &none
+                                    &mo L_BT      &td0 LGUI 0   &mt LGUI ESC  &tog L_MOUSE  &mt RSHFT SPACE &none
+            >;
+        };
+
+        num {
+            display-name = "Num";
+            bindings = <
+&trans &tog L_NOTES   &kp F7        &kp F8        &kp F9        &kp F10       &kp BSLH      &kp N7        &kp N8          &kp N9        &kp KP_MINUS  &trans
+&trans &kp F10        &kp F4        &kp F5        &kp F6        &kp F11       &kp KP_MULTIPLY &kp N4      &kp N5          &kp N6        &kp KP_PLUS   &trans
+&trans &tog L_CHORD   &kp F1        &kp F2        &kp F3        &kp F12       &kp DOT       &kp N1        &kp N2          &kp N3        &kp BSPC      &trans
+                                    &none         &trans        &trans        &kp LS(SEMI)  &kp N0        &none
+            >;
+        };
+
+        nav2 {
+            display-name = "Nav2";
+            bindings = <
+&trans &trans         &trans        &trans        &trans        &trans        &kp LS(LG(N)) &kp C_BRI_DN  &kp C_BRI_UP    &kp LG(LBKT)  &kp LG(RBKT)  &trans
+&trans &trans         &trans        &trans        &none         &trans        &kp LC(LEFT)  &kp LC(LS(TAB)) &kp LC(UP)    &kp LC(RIGHT) &kp LC(TAB)   &trans
+&trans &trans         &trans        &trans        &trans        &trans        &kp END       &kp PG_DN     &kp PG_UP       &kp HOME      &kp DEL       &trans
+                                    &none         &trans        &trans        &trans        &trans        &none
+            >;
+        };
+
+        mouse {
+            display-name = "Mouse";
+            bindings = <
+&trans &m5            &trans        &m12          &trans        &trans        &m9           &mkp LCLK     &mkp RCLK       &m2           &m1           &trans
+&trans &trans         &trans        &m10          &trans        &trans        &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_UP  &mmv MOVE_RIGHT &kp RET    &trans
+&trans &trans         &trans        &m11          &trans        &trans        &msc SCRL_LEFT &msc SCRL_DOWN &msc SCRL_UP  &msc SCRL_RIGHT &m3        &trans
+                                    &none         &trans        &trans        &trans        &mkp LCLK     &none
+            >;
+        };
+
+        media {
+            display-name = "Media";
+            bindings = <
+&trans &trans         &trans        &trans        &trans        &trans        &kp C_RW      &kp C_FF      &kp C_VOL_DN    &kp C_VOL_UP  &kp C_PP      &trans
+&trans &trans         &kp LA(UP)    &trans        &m14          &kp LA(DOWN)  &kp LEFT      &kp DOWN      &kp UP          &kp RIGHT     &kp TAB       &trans
+&trans &trans         &trans        &trans        &m15          &trans        &m6           &m7           &kp LC(LG(Q))   &kp LS(LG(N4)) &kp FSLH     &trans
+                                    &none         &trans        &trans        &kp LS(LG(N3)) &kp LS(LG(N5)) &none
+            >;
+        };
+
+        sym {
+            display-name = "Sym";
+            bindings = <
+&trans &kp LS(N1)     &kp LS(N2)    &kp LS(N3)    &kp LS(N4)    &kp LS(N5)    &kp FSLH      &kp LS(N7)    &kp LS(N9)      &kp LS(N0)    &kp LS(MINUS) &trans
+&trans &kp TAB        &kp GRAVE     &kp LS(COMMA) &kp LS(DOT)   &kp KP_EQUAL  &kp LBKT      &kp RBKT      &kp LS(LBKT)    &kp RBKT      &kp LS(SQT)   &trans
+&trans &kp SEMI       &kp LS(GRAVE) &kp LS(N6)    &kp LS(BSLH)  &trans        &kp SEMI      &kp LS(SEMI)  &m4             &kp LS(FSLH)  &kp SQT       &trans
+                                    &none         &trans        &trans        &trans        &kp CAPS      &none
+            >;
+        };
+
+        sel {
+            display-name = "Select";
+            bindings = <
+&trans &trans         &trans        &trans        &trans        &trans        &kp LS(LG(LEFT)) &kp LS(LG(DOWN)) &kp LS(LG(UP)) &kp LS(LG(RIGHT)) &m12 &trans
+&trans &trans         &trans        &trans        &trans        &trans        &kp LS(LEFT)  &kp LS(DOWN)  &kp LS(UP)      &kp LS(RIGHT) &m10          &trans
+&trans &trans         &trans        &trans        &trans        &trans        &kp LS(LA(LEFT)) &kp LS(LA(DOWN)) &kp LS(LA(UP)) &kp LS(LA(RIGHT)) &m11 &trans
+                                    &none         &trans        &trans        &trans        &trans        &none
+            >;
+        };
+
+        notes {
+            display-name = "Notes";
+            bindings = <
+&trans &midi 72       &midi 74      &midi 69      &midi 71      &midi 76      &midi 84      &midi 86      &midi 81        &midi 83      &midi 88      &trans
+&trans &midi 60       &midi 62      &midi 64      &midi 65      &midi 67      &midi 72      &midi 74      &midi 76        &midi 77      &midi 79      &trans
+&trans &midi 61       &midi 63      &midi 70      &midi 66      &midi 68      &midi 73      &midi 75      &midi 82        &midi 78      &midi 80      &trans
+                                    &midi 55      &midi 57      &to L_BASE    &to L_TRANSPOSE &midi 89    &midi 91
+            >;
+        };
+
+        /* Layer 8 (MIDI octave/transpose, QMK MI_TRNS_* / MI_OCT_*): &midi_ctl.
+         * Sets the shared octave/transpose used by &midi (layer 7) and &chord
+         * (layer 9). Thumbs (Nov 28 .vil, same rule as base: .vil (3,3) -> 36
+         * inner ... (3,5) -> 38 outer; right (7,3) -> 41 inner ... (7,5) -> 39 outer):
+         * left outer = TO(0) on layers 7, 8, 9; right outer TO(9), middle TO(7). */
+        transpose {
+            display-name = "Transp";
+            bindings = <
+&trans MI_TRNS(-6)    MI_TRNS(-5)   MI_TRNS(-4)   MI_TRNS(-3)   MI_TRNS(-2)   &trans        &trans        &trans          &trans        &trans        &trans
+&trans MI_TRNS(-1)    MI_TRNS(0)    MI_TRNS(1)    MI_TRNS(2)    MI_TRNS(3)    &trans        &trans        &trans          &trans        &trans        &trans
+&trans MI_TRNS(4)     MI_TRNS(5)    MI_OCT(1)     MI_OCT(2)     MI_OCT(3)     &trans        &trans        &trans          &trans        &trans        &trans
+                                    MI_OCT(0)     MI_OCT(-1)    &to L_BASE    &to L_CHORD   &to L_NOTES   &none
+            >;
+        };
+
+        /* Layer 9 (chord engine, QMK chords.c USER00..USER32): &chord CH_*.
+         * Left = roots (hold), right = chord-type / bass modifiers grouped by
+         * finger (index = the six bass keys). Left outer (38) = TO(0), right outer
+         * (39) = TO(8), right middle/inner = USER29/USER19. Panic = combo 0. */
+        chord {
+            display-name = "Chord";
+            bindings = <
+&trans &chord CH_C_HI &chord CH_D_HI &chord CH_A  &chord CH_B   &chord CH_E_HI &chord CH_BASS &chord CH_B3 &chord CH_MAJ7 &chord CH_DIM &chord CH_AUG &trans
+&trans &chord CH_C    &chord CH_D   &chord CH_E   &chord CH_F   &chord CH_G   &chord CH_B4  &chord CH_B5  &chord CH_7     &chord CH_MIN &chord CH_ADD9 &trans
+&trans &chord CH_CS   &chord CH_DS  &chord CH_AS  &chord CH_FS  &chord CH_GS  &chord CH_B7  &chord CH_B9  &chord CH_6     &chord CH_FLAT5 &chord CH_SUS4 &trans
+                                    &none         &none         &to L_BASE    &to L_TRANSPOSE &chord CH_FLAT9 &chord CH_SUS2
+            >;
+        };
+
+        /* Layer 10: Bluetooth / output layer (not in the .vil; its layer 10 is empty).
+         * Held from the base layer's left thumb at pos 36, the key that is empty
+         * on the Unicorne (Nov 24 .vil). Left hand only, so it works without the right half. */
+        bt {
+            display-name = "BT";
+            bindings = <
+&trans &bt BT_SEL 0   &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_CLR    &bt BT_CLR_ALL &trans &trans &trans &trans &trans &trans
+&trans &out OUT_BLE   &out OUT_USB  &bt BT_PRV    &bt BT_NXT    &none         &trans &trans &trans &trans &trans &trans
+&trans &trans         &trans        &trans        &trans        &trans        &trans &trans &trans &trans &trans &trans
+                                    &trans        &trans        &trans        &trans        &trans        &trans
+            >;
+        };
+
+        layer_11 {
+            display-name = "L11";
+            bindings = <
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+                     &trans &trans &trans  &trans &trans &trans
+            >;
+        };
+
+        layer_12 {
+            display-name = "L12";
+            bindings = <
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+                     &trans &trans &trans  &trans &trans &trans
+            >;
+        };
+
+        layer_13 {
+            display-name = "L13";
+            bindings = <
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+                     &trans &trans &trans  &trans &trans &trans
+            >;
+        };
+
+        layer_14 {
+            display-name = "L14";
+            bindings = <
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+                     &trans &trans &trans  &trans &trans &trans
+            >;
+        };
+
+        layer_15 {
+            display-name = "L15";
+            bindings = <
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans
+                     &trans &trans &trans  &trans &trans &trans
+            >;
+        };
+
+    };
+};

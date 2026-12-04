@@ -1,0 +1,16 @@
+diff --git a/app/src/battery.c b/app/src/battery.c
+index 811baf8..f30da2d 100644
+--- a/app/src/battery.c
++++ b/app/src/battery.c
+@@ -169,6 +169,11 @@ static int battery_event_listener(const zmk_event_t *eh) {
+             zmk_battery_start_reporting();
+             return 0;
+         case ZMK_ACTIVITY_IDLE:
++            /* zmk-ble-midi patch: keep measuring while idle (no key for 30 s).
++             * Stock ZMK stops here, so the reported level froze whenever the
++             * board was not typed on (charging, idle tests). One ADC sample
++             * per CONFIG_ZMK_BATTERY_REPORT_INTERVAL costs next to nothing. */
++            return 0;
+         case ZMK_ACTIVITY_SLEEP:
+             k_timer_stop(&battery_timer);
+             return 0;

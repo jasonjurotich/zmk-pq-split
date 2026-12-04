@@ -1,0 +1,163 @@
+/*
+ * The Vial macros M0..M15 (M13 empty) of
+ * boardsource-unicorne-vial/vial-layout/unicorne-2026-10-20-sweep-notes-v8.vil,
+ * key for key. Vial sends macro steps 10 ms apart (DYNAMIC_KEYMAP_MACRO_DELAY
+ * 10): wait-ms/tap-ms 10 here, and CONFIG_ZMK_MACRO_DEFAULT_* in corne.conf.
+ *
+ * M0-M5, M9-M12: hold Option/Alt, type 4 keypad digits/letters, release.
+ * (On macOS with "Unicode Hex Input" that types the code point; on Windows
+ * it is an Alt code.)
+ */
+
+
+/ {
+    macros {
+        /* M0: Alt + 2 0 1 3 */
+        m0: macro_m0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_press &kp LALT>,
+                <&macro_tap &kp KP_N2 &kp KP_N0 &kp KP_N1 &kp KP_N3>,
+                <&macro_release &kp LALT>;
+        };
+
+        /* M1: Alt + 0 3 0 1 */
+        m1: macro_m1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_press &kp LALT>,
+                <&macro_tap &kp KP_N0 &kp KP_N3 &kp KP_N0 &kp KP_N1>,
+                <&macro_release &kp LALT>;
+        };
+
+        /* M2: Alt + 0 3 0 3 */
+        m2: macro_m2 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_press &kp LALT>,
+                <&macro_tap &kp KP_N0 &kp KP_N3 &kp KP_N0 &kp KP_N3>,
+                <&macro_release &kp LALT>;
+        };
+
+        /* M3: Alt + 0 3 0 C */
+        m3: macro_m3 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_press &kp LALT>,
+                <&macro_tap &kp KP_N0 &kp KP_N3 &kp KP_N0 &kp C>,
+                <&macro_release &kp LALT>;
+        };
+
+        /* M4: Alt + 0 0 B F */
+        m4: macro_m4 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_press &kp LALT>,
+                <&macro_tap &kp KP_N0 &kp KP_N0 &kp B &kp F>,
+                <&macro_release &kp LALT>;
+        };
+
+        /* M5: Alt + 0 0 A 1 */
+        m5: macro_m5 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_press &kp LALT>,
+                <&macro_tap &kp KP_N0 &kp KP_N0 &kp A &kp KP_N1>,
+                <&macro_release &kp LALT>;
+        };
+
+        /* M6/M7 type private text: defined in private-macros.dtsi (gitignored).
+           A fresh clone: copy private-macros.example.dtsi to private-macros.dtsi. */
+        #include "private-macros.dtsi"
+        /* M8: Ctrl+Cmd held, Tab (tap action of TD(0)) */
+        m8: macro_m8 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_press &kp LCTRL &kp LGUI>,
+                <&macro_tap &kp TAB>,
+                <&macro_release &kp LGUI &kp LCTRL>;
+        };
+
+        /* M9: Alt + 0 3 0 0 */
+        m9: macro_m9 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_press &kp LALT>,
+                <&macro_tap &kp KP_N0 &kp KP_N3 &kp KP_N0 &kp KP_N0>,
+                <&macro_release &kp LALT>;
+        };
+
+        /* M10: Alt + 0 1 1 1 */
+        m10: macro_m10 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_press &kp LALT>,
+                <&macro_tap &kp KP_N0 &kp KP_N1 &kp KP_N1 &kp KP_N1>,
+                <&macro_release &kp LALT>;
+        };
+
+        /* M11: Alt + 0 1 1 0 */
+        m11: macro_m11 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_press &kp LALT>,
+                <&macro_tap &kp KP_N0 &kp KP_N1 &kp KP_N1 &kp KP_N0>,
+                <&macro_release &kp LALT>;
+        };
+
+        /* M12: Alt + 0 3 0 8 */
+        m12: macro_m12 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_press &kp LALT>,
+                <&macro_tap &kp KP_N0 &kp KP_N3 &kp KP_N0 &kp KP_N8>,
+                <&macro_release &kp LALT>;
+        };
+
+        /* M13: empty in the .vil. */
+
+        /* M14 (Nov 27 .vil): tap F16, wait 200 ms, tap F18. Layer 4 (media), left F. */
+        m14: macro_m14 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_tap &kp F16>,
+                <&macro_wait_time 200>,
+                <&macro_tap &kp F18>;
+        };
+
+        /* M15 (Nov 27 .vil): Alt+Ctrl held, Tab. Layer 4 (media), left V. */
+        m15: macro_m15 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_press &kp LALT &kp LCTRL>,
+                <&macro_tap &kp TAB>,
+                <&macro_release &kp LCTRL &kp LALT>;
+        };
+    };
+};
