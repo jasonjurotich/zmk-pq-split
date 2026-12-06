@@ -14,9 +14,9 @@
 
 /* QMK mouse keys as configured in the .vil (see PORT_NOTES.md "Mouse"):
  * max cursor 8 px x 10 per 20 ms = 4000 px/s, max wheel 8 per 80 ms = 100/s.
- * Scroll lowered to 45/s (owner 2026-11-28: 100, then 70, 60; 2026-12-03: 60 still too fast). */
+ * Scroll lowered to 40/s (owner 2026-11-28: 100, then 70, 60; 2026-12-03: 45; 2026-12-05: 40). */
 #define ZMK_POINTING_DEFAULT_MOVE_VAL 4000
-#define ZMK_POINTING_DEFAULT_SCRL_VAL 45
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 40
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
@@ -72,7 +72,7 @@
 };
 
 /* Scroll: NO ramp (owner 2026-11-27: the 3.2 s QMK-style ramp made scrolling feel
- * dead for the first second). Full speed (SCRL_VAL, now 45 steps/s) from the first
+ * dead for the first second). Full speed (SCRL_VAL, now 40 steps/s) from the first
  * tick; 20 ms ticks, fractional steps carried over, first step after 20 ms. */
 &msc {
     trigger-period-ms = <20>;
