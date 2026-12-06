@@ -38,7 +38,11 @@ fn parse(msg: &[u8]) -> Option<Vec<Half>> {
       .as_chunks::<3>()
       .0
       .iter()
-      .map(|&[side, conn, level]| Half { side, connected: conn == 1, level })
+      .map(|&[side, conn, level]| Half {
+        side,
+        connected: conn == 1,
+        level,
+      })
       .collect(),
   )
 }
@@ -138,8 +142,14 @@ fn classic_mode(wanted: &str) -> Result<(), Box<dyn std::error::Error>> {
   let mut rows: Vec<_> = levels.iter().collect();
   rows.sort_by_key(|l| l.is_peripheral);
   for l in rows {
-    let side = if l.is_peripheral { "Right half" } else { "Left half " };
-    let level = l.level.map_or("no reading yet".to_string(), |v| format!("{v:>3}%"));
+    let side = if l.is_peripheral {
+      "Right half"
+    } else {
+      "Left half "
+    };
+    let level = l
+      .level
+      .map_or("no reading yet".to_string(), |v| format!("{v:>3}%"));
     println!("{side}  {level}  (Bluetooth, classic mode)");
   }
   Ok(())

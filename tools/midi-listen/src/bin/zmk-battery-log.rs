@@ -27,8 +27,14 @@ R_level,R_conn,R_connects,R_last_drop,R_since_change_s,R_interval_ms,R_latency,R
 L_rssi_dbm,R_rssi_dbm";
 
 fn half_cols(h: Option<&diag::HalfDiag>) -> String {
-  let Some(h) = h else { return ",,,,,,,".to_string() };
-  let level = if h.level == 0x7F { String::new() } else { h.level.to_string() };
+  let Some(h) = h else {
+    return ",,,,,,,".to_string();
+  };
+  let level = if h.level == 0x7F {
+    String::new()
+  } else {
+    h.level.to_string()
+  };
   format!(
     "{level},{},{},0x{:02X},{},{:.2},{},{}",
     u8::from(h.connected),
@@ -42,17 +48,23 @@ fn half_cols(h: Option<&diag::HalfDiag>) -> String {
 }
 
 fn main() {
-  let path = std::env::args().nth(1).map(PathBuf::from).unwrap_or_else(|| {
-    let home = std::env::var("HOME").unwrap_or_default();
-    PathBuf::from(home).join("Documents/zmk-workspace/battery-diag.csv")
-  });
-  let now = jiff::Zoned::now().strftime("%Y-%m-%d %H:%M:%S").to_string();
+  let path = std::env::args()
+    .nth(1)
+    .map(PathBuf::from)
+    .unwrap_or_else(|| {
+      let home = std::env::var("HOME").unwrap_or_default();
+      PathBuf::from(home).join("Documents/zmk-workspace/battery-diag.csv")
+    });
+  let now = jiff::ZonedDateTime::now()
+    .strftime("%Y-%m-%d %H:%M:%S")
+    .to_string();
   let row = match dongle_query::query("ZMK MIDI", &diag::REQUEST, diag::parse) {
     Ok(d) => {
       let left = d.halves.iter().find(|h| h.side == 1);
       let right = d.halves.iter().find(|h| h.side == 2);
       let rssi = |h: Option<&diag::HalfDiag>| {
-        h.and_then(|h| h.rssi).map_or(String::new(), |r| r.to_string())
+        h.and_then(|h| h.rssi)
+          .map_or(String::new(), |r| r.to_string())
       };
       format!(
         "{now},{},{},{},{},{}",

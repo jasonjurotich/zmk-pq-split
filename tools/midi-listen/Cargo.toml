@@ -6,7 +6,7 @@ description = "Print every MIDI message from all CoreMIDI inputs, with arrival t
 
 [dependencies]
 midir = "0.11.1"
-jiff = "0.2"
+jiff = "1"
 objc2 = "0.6"
 objc2-foundation = "0.3"
 objc2-core-bluetooth = "0.3"

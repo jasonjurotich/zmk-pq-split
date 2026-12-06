@@ -47,7 +47,10 @@ pub fn query<T: Send + 'static>(
       (),
     )
     .map_err(|e| other(&e))?;
-  let mut out_conn = output.connect(&out_port, "zmk-battery").map_err(|e| other(&e))?;
+  let mut out_conn = output
+    .connect(&out_port, "zmk-battery")
+    .map_err(|e| other(&e))?;
   out_conn.send(request).map_err(|e| other(&e))?;
-  rx.recv_timeout(Duration::from_secs(2)).map_err(|_| QueryError::NoReply)
+  rx.recv_timeout(Duration::from_secs(2))
+    .map_err(|_| QueryError::NoReply)
 }
