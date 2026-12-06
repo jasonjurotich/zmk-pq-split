@@ -17,8 +17,8 @@ use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
 use objc2::{AnyThread, DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
 use objc2_core_bluetooth::{
-  CBCentralManager, CBCentralManagerDelegate, CBCharacteristic, CBManagerState,
-  CBPeripheral, CBPeripheralDelegate, CBService, CBUUID,
+  CBCentralManager, CBCentralManagerDelegate, CBCharacteristic, CBManagerState, CBPeripheral,
+  CBPeripheralDelegate, CBService, CBUUID,
 };
 use objc2_foundation::{NSArray, NSDate, NSError, NSObject, NSObjectProtocol, NSRunLoop, NSString};
 
@@ -95,7 +95,9 @@ define_class!(
   unsafe impl CBPeripheralDelegate for Delegate {
     #[unsafe(method(peripheral:didDiscoverServices:))]
     fn did_discover_services(&self, p: &CBPeripheral, _error: Option<&NSError>) {
-      let Some(services) = (unsafe { p.services() }) else { return };
+      let Some(services) = (unsafe { p.services() }) else {
+        return;
+      };
       let chars = NSArray::from_retained_slice(&[uuid(LEVEL)]);
       for s in services.iter() {
         unsafe { p.discoverCharacteristics_forService(Some(&chars), &s) };
@@ -104,12 +106,19 @@ define_class!(
 
     #[unsafe(method(peripheral:didDiscoverCharacteristicsForService:error:))]
     fn did_discover_chars(&self, p: &CBPeripheral, s: &CBService, _error: Option<&NSError>) {
-      let Some(chars) = (unsafe { s.characteristics() }) else { return };
-      let device = unsafe { p.name() }.map(|n| n.to_string()).unwrap_or_else(|| "?".into());
+      let Some(chars) = (unsafe { s.characteristics() }) else {
+        return;
+      };
+      let device = unsafe { p.name() }
+        .map(|n| n.to_string())
+        .unwrap_or_else(|| "?".into());
       for c in chars.iter() {
         self.ivars().levels.borrow_mut().insert(
           key(&c),
-          Level { device: device.clone(), ..Default::default() },
+          Level {
+            device: device.clone(),
+            ..Default::default()
+          },
         );
         unsafe {
           p.readValueForCharacteristic(&c);
@@ -200,7 +209,11 @@ pub fn read(wanted: &str) -> Result<Vec<Level>, String> {
       format!(
         "No connected Bluetooth keyboard named \"{wanted}\" answered with a battery level \
          (battery services seen: {}).",
-        if seen.is_empty() { "none".to_string() } else { seen.join(", ") }
+        if seen.is_empty() {
+          "none".to_string()
+        } else {
+          seen.join(", ")
+        }
       )
     } else {
       status

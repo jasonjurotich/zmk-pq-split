@@ -6,7 +6,9 @@ use std::{thread, time::Duration};
 
 use midir::{MidiInput, MidiInputConnection};
 
-const NOTE_NAMES: [&str; 12] = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+const NOTE_NAMES: [&str; 12] = [
+  "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B",
+];
 
 fn note_name(n: u8) -> String {
   format!("{}{}", NOTE_NAMES[(n % 12) as usize], (n / 12) as i32 - 1)
@@ -15,7 +17,11 @@ fn note_name(n: u8) -> String {
 fn describe(bytes: &[u8]) -> String {
   match bytes {
     [s, n, v] if s & 0xF0 == 0x90 && *v > 0 => {
-      format!("NOTE ON  {:<4} ({n}) vel {v} ch {}", note_name(*n), (s & 0x0F) + 1)
+      format!(
+        "NOTE ON  {:<4} ({n}) vel {v} ch {}",
+        note_name(*n),
+        (s & 0x0F) + 1
+      )
     }
     [s, n, _] if s & 0xF0 == 0x80 || s & 0xF0 == 0x90 => {
       format!("note off {:<4} ({n}) ch {}", note_name(*n), (s & 0x0F) + 1)
@@ -41,7 +47,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
       port,
       "midi-listen-in",
       |_stamp, bytes, src: &mut String| {
-        let now = jiff::Zoned::now().strftime("%H:%M:%S%.3f");
+        let now = jiff::ZonedDateTime::now().strftime("%H:%M:%S%.3f");
         println!("{now}  [{src}]  {}", describe(bytes));
       },
       name.clone(),

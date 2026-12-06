@@ -47,7 +47,10 @@ pub fn parse(msg: &[u8]) -> Option<Diag> {
   let count = body[3] as usize;
   let rest = &body[4..];
   if count == 0 {
-    return Some(Diag { uptime_s, halves: Vec::new() });
+    return Some(Diag {
+      uptime_s,
+      halves: Vec::new(),
+    });
   }
   let per = rest.len() / count;
   if rest.len() % count != 0 || (per != PER_HALF && per != PER_HALF_OLD) {
@@ -96,11 +99,19 @@ pub fn print(d: &Diag) {
       2 => "Right half",
       _ => "Half ?    ",
     };
-    let level = if h.level == 0x7F { "  ?".to_string() } else { format!("{:>3}%", h.level) };
+    let level = if h.level == 0x7F {
+      "  ?".to_string()
+    } else {
+      format!("{:>3}%", h.level)
+    };
     println!(
       "{side}  {level}  {}  connects={}  last_drop=0x{:02X} {}  last_change={} ago  \
        interval={:.2}ms latency={} timeout={}ms  signal={}",
-      if h.connected { "connected" } else { "NOT connected" },
+      if h.connected {
+        "connected"
+      } else {
+        "NOT connected"
+      },
       h.connects,
       h.last_reason,
       reason(h.last_reason),
