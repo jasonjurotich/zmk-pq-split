@@ -28,7 +28,11 @@ if(CONFIG_ZMK_PQLINK)
   set(PQLINK_LIB ${PQLINK_TARGET_DIR}/thumbv7em-none-eabihf/release/libpqlink.a)
   add_custom_command(
     OUTPUT ${PQLINK_LIB}
-    COMMAND ${PQLINK_CARGO} build --release --locked --target thumbv7em-none-eabihf
+    # Always the stable compiler (owner 2026-12-05): the Mac default is nightly
+    # (parallel compiling for the other repos), and nightly produced a 7 KB
+    # different crypto library that never passed the test pair.
+    COMMAND ${CMAKE_COMMAND} -E env RUSTUP_TOOLCHAIN=stable
+            ${PQLINK_CARGO} build --release --locked --target thumbv7em-none-eabihf
             --manifest-path ${PQLINK_DIR}/Cargo.toml --target-dir ${PQLINK_TARGET_DIR}
     DEPENDS ${PQLINK_DIR}/Cargo.toml ${PQLINK_DIR}/Cargo.lock
             ${PQLINK_DIR}/src/lib.rs ${PQLINK_DIR}/src/ffi.rs
