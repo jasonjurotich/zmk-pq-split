@@ -16,6 +16,26 @@ QMK already does MIDI perfectly over USB on the Ferris Sweep
 **Branch `dongle`:** XIAO nRF52840 as split central, both halves as peripherals,
 USB MIDI to the Mac. See [DONGLE.md](DONGLE.md).
 
+## TODO LATER (open items, newest first)
+
+- **Measure the pqlink stack on the board (added 2026-12-13).** ml-kem 0.3.8
+  needs about twice the stack of 0.3.4 for the handshake (Mac test: 20 -> 40 KB,
+  `probe_handshake_stack` in `pqlink/src/tests.rs`). The old board measurement
+  was 38 KB of 48 KB, so `ZMK_PQLINK_STACK_SIZE` was raised to 96 KB without a
+  board measurement and flashed straight to the keyboard (owner had no time for
+  the test pair). It works: the handshake ran on every replug. Still to do, only
+  to know the real number (and maybe trim the 96 KB): build the test pair
+  (spare XIAO + bare nice!nano) as in PQLINK.md "Test pair" (THREAD_ANALYZER,
+  USB logging, TEST_ISOLATED), reconnect a few times, read the `pqlink` thread's
+  stack use from the log, then set the size to that + 25 % and update
+  PQLINK.md's table. Nothing is broken; this is optional.
+- **Optional: faster quick swaps (2026-12-13, owner said leave it).** After a
+  XIAO replug, keys work in 4-5 s (was 10-20 s before the latency fix in
+  PQLINK.md). Part of what is left is the 4 s split supervision timeout: on a
+  fast swap a half only notices the XIAO is gone after it. Lowering
+  `ZMK_SPLIT_BLE_PREF_TIMEOUT` (400 = 4 s) to 100-200 would save 2-3 s but
+  drops the link more easily on short radio glitches.
+
 ## The real layout: `corne5-config/` (5-column Corne, split)
 
 The owner's Unicorne v8 Vial layout
