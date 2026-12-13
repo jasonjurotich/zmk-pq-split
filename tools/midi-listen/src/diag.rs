@@ -5,11 +5,15 @@
 //!        A2 A1 A0 I1 I0 L1 L0 T1 T0 [R]} x N F7
 //! R (XIAO firmware since 2026-11-29) = link RSSI as -dBm, 0x7F = unknown;
 //! older firmware sends 14 bytes per half (no R).
+//! S, K (since 2026-12-13, 21 bytes per half) = ms after the half connected
+//! when pqlink started and when it was keyed (keys work); 0x1FFFFF = not yet.
 
 pub const REQUEST: [u8; 5] = [0xF0, 0x7D, 0x5A, 0x03, 0xF7];
 const REPLY_HEAD: [u8; 4] = [0xF0, 0x7D, 0x5A, 0x04];
 const PER_HALF_OLD: usize = 14;
-const PER_HALF: usize = 15;
+const PER_HALF_RSSI: usize = 15;
+const PER_HALF: usize = 21;
+const NOT_YET: u32 = 0x1F_FFFF;
 
 pub struct HalfDiag {
   pub side: u8,
@@ -23,6 +27,10 @@ pub struct HalfDiag {
   pub timeout: u16,
   /// Link RSSI in dBm (negative); None = unknown or old firmware.
   pub rssi: Option<i16>,
+  /// ms after connect when pqlink started; None = not yet or old firmware.
+  pub pq_start_ms: Option<u32>,
+  /// ms after connect when the link was keyed (keys work); None = not yet.
+  pub pq_ready_ms: Option<u32>,
 }
 
 pub struct Diag {
@@ -53,7 +61,7 @@ pub fn parse(msg: &[u8]) -> Option<Diag> {
     });
   }
   let per = rest.len() / count;
-  if rest.len() % count != 0 || (per != PER_HALF && per != PER_HALF_OLD) {
+  if rest.len() % count != 0 || ![PER_HALF, PER_HALF_RSSI, PER_HALF_OLD].contains(&per) {
     return None;
   }
   let halves = rest
@@ -69,6 +77,8 @@ pub fn parse(msg: &[u8]) -> Option<Diag> {
       latency: u14(&h[10..12]),
       timeout: u14(&h[12..14]),
       rssi: h.get(14).filter(|&&r| r != 0x7F).map(|&r| -i16::from(r)),
+      pq_start_ms: h.get(15..18).map(u21).filter(|&v| v != NOT_YET),
+      pq_ready_ms: h.get(18..21).map(u21).filter(|&v| v != NOT_YET),
     })
     .collect();
   Some(Diag { uptime_s, halves })
@@ -89,6 +99,19 @@ fn reason(r: u8) -> &'static str {
   }
 }
 
+/// "  pq start=+Nms keys=+Nms" after connect; empty for firmware without it.
+fn setup(h: &HalfDiag) -> String {
+  let ms = |v: Option<u32>| v.map_or("not yet".to_string(), |v| format!("+{v}ms"));
+  if h.pq_start_ms.is_none() && h.pq_ready_ms.is_none() && !h.connected {
+    return String::new();
+  }
+  format!(
+    "  pq start={} keys={}",
+    ms(h.pq_start_ms),
+    ms(h.pq_ready_ms)
+  )
+}
+
 pub fn print(d: &Diag) {
   println!("XIAO uptime {}", hms(d.uptime_s));
   let mut rows: Vec<&HalfDiag> = d.halves.iter().collect();
@@ -106,7 +129,7 @@ pub fn print(d: &Diag) {
     };
     println!(
       "{side}  {level}  {}  connects={}  last_drop=0x{:02X} {}  last_change={} ago  \
-       interval={:.2}ms latency={} timeout={}ms  signal={}",
+       interval={:.2}ms latency={} timeout={}ms  signal={}{}",
       if h.connected {
         "connected"
       } else {
@@ -120,6 +143,7 @@ pub fn print(d: &Diag) {
       h.latency,
       u32::from(h.timeout) * 10,
       h.rssi.map_or("?".to_string(), |r| format!("{r} dBm")),
+      setup(h),
     );
   }
 }

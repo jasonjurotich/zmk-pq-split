@@ -139,6 +139,8 @@ struct pq_slot {
     bool promote; /* half holds our pending bond: confirm it */
     uint8_t keys[PQLINK_KEYS_LEN];
     atomic_t ready;
+    int64_t t_start_ms; /* uptime when ZMK handed us the connection */
+    int64_t t_ready_ms; /* uptime when the link was keyed */
     uint32_t tx_counter;
     uint32_t rx_last[ZMK_PQLINK_AAD_COUNT];
     bool rx_have[ZMK_PQLINK_AAD_COUNT];
@@ -403,8 +405,9 @@ static void finish_cb(struct k_work *w) {
         return;
     }
     atomic_set(&s->ready, 1);
+    s->t_ready_ms = k_uptime_get();
     LOG_INF("pqlink[%d]: link ready in %lld ms (ML-KEM-768 + X25519 + bond, AES-256-GCM)",
-            s->index, k_uptime_get() - t0);
+            s->index, s->t_ready_ms - t0);
 
     /* The half held our pending bond (ack lost earlier): confirm it now. */
     if (s->promote) {
@@ -422,6 +425,31 @@ static void finish_cb(struct k_work *w) {
 static void ready_cb(struct k_work *w) {
     struct pq_slot *s = CONTAINER_OF(w, struct pq_slot, ready_work);
     zmk_pqlink_c_on_ready(s->index);
+#if CONFIG_ZMK_PQLINK_LATENCY_WHEN_READY != CONFIG_ZMK_SPLIT_BLE_PREF_LATENCY
+    /* Setup ran with no peripheral latency (every GATT round trip in 7.5 ms
+     * instead of up to 31 events); keyed now, so let the half skip idle
+     * events again to save its battery (2026-12-13, reconnect took 10-20 s). */
+    struct bt_conn *conn = s->conn;
+    if (conn && atomic_get(&s->ready)) {
+        int err = bt_conn_le_param_update(
+            conn, BT_LE_CONN_PARAM(CONFIG_ZMK_SPLIT_BLE_PREF_INT, CONFIG_ZMK_SPLIT_BLE_PREF_INT,
+                                   CONFIG_ZMK_PQLINK_LATENCY_WHEN_READY,
+                                   CONFIG_ZMK_SPLIT_BLE_PREF_TIMEOUT));
+        if (err) {
+            LOG_WRN("pqlink[%d]: latency update failed (%d)", s->index, err);
+        }
+    }
+#endif
+}
+
+bool zmk_pqlink_c_timing(struct bt_conn *conn, int64_t *start_ms, int64_t *ready_ms) {
+    struct pq_slot *s = slot_for_conn(conn);
+    if (!s) {
+        return false;
+    }
+    *start_ms = s->t_start_ms;
+    *ready_ms = atomic_get(&s->ready) ? s->t_ready_ms : 0;
+    return true;
 }
 
 /* The half stored the bond: promote pending -> confirmed. */
@@ -512,6 +540,8 @@ void zmk_pqlink_c_start(int slot, struct bt_conn *conn) {
     }
     wipe(s);
     s->started = true;
+    s->t_start_ms = k_uptime_get();
+    s->t_ready_ms = 0;
     s->conn = bt_conn_ref(conn);
     s->mtu_params.func = mtu_cb;
     int err = bt_gatt_exchange_mtu(conn, &s->mtu_params);

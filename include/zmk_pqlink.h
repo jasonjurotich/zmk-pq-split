@@ -39,3 +39,6 @@ int zmk_pqlink_c_seal(int slot, uint8_t aad, const void *plain, size_t len, uint
 int zmk_pqlink_c_open(int slot, uint8_t aad, const void *frame, size_t frame_len, void *plain);
 /* Called (system work queue) once that slot is keyed. */
 void zmk_pqlink_c_on_ready(int slot);
+/* Diagnostics: uptime (ms) when the handshake started on this connection and
+ * when it was keyed (0 = not keyed yet). False = no pqlink slot for it. */
+bool zmk_pqlink_c_timing(struct bt_conn *conn, int64_t *start_ms, int64_t *ready_ms);

@@ -29,6 +29,9 @@
  *   R  = (2026-11-29) RSSI of the link as -dBm (0x45 = -69 dBm), read from the
  *        controller (HCI Read RSSI) when asked; 0x7F = not connected / failed.
  *        Reply per half is 15 bytes since then.
+ *   S, K = (2026-12-13) ms after this connect when ZMK started pqlink (its
+ *        discovery done) and when pqlink was keyed (keys work); 3 x 7 bits
+ *        each, 0x1FFFFF = not reached. Reply per half is 21 bytes since then.
  */
 
 #include <string.h>
@@ -46,6 +49,11 @@
 #include <zmk/events/position_state_changed.h>
 
 #include "usb_midi.h"
+
+#if IS_ENABLED(CONFIG_ZMK_PQLINK) && IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+#include <zmk_pqlink.h>
+#define HAVE_PQ_TIMING 1
+#endif
 
 LOG_MODULE_DECLARE(zmk_usb_midi, CONFIG_ZMK_LOG_LEVEL);
 
@@ -149,6 +157,7 @@ struct link_diag {
     uint8_t connects;
     uint8_t last_reason;
     uint32_t last_change_s;
+    int64_t connect_ms; /* uptime of the last connect, for the setup timings */
     uint16_t interval;
     uint16_t latency;
     uint16_t timeout;
@@ -174,7 +183,8 @@ static void diag_connected(struct bt_conn *conn, uint8_t err) {
     if (diag[slot].connects < 127) {
         diag[slot].connects++;
     }
-    diag[slot].last_change_s = k_uptime_get() / 1000;
+    diag[slot].connect_ms = k_uptime_get();
+    diag[slot].last_change_s = diag[slot].connect_ms / 1000;
     diag[slot].interval = info.le.interval;
     diag[slot].latency = info.le.latency;
     diag[slot].timeout = info.le.timeout;
@@ -279,6 +289,38 @@ static void read_half_rssi(struct bt_conn *conn, void *data) {
     }
 }
 
+/* Setup timings of each half's current connection, in ms after its connect:
+ * when ZMK finished its discovery and started pqlink, and when pqlink was
+ * keyed (= keys work). PQ_NONE = not reached (yet). */
+#define PQ_NONE 0x1FFFFF
+#define PER_HALF 21
+
+struct pq_timing {
+    uint32_t start_ms;
+    uint32_t ready_ms;
+};
+
+static uint32_t ms_after_connect(int64_t t, int64_t connect_ms) {
+    return (t <= 0 || t < connect_ms) ? PQ_NONE : (uint32_t)MIN(t - connect_ms, PQ_NONE - 1);
+}
+
+static void read_pq_timing(struct bt_conn *conn, void *data) {
+    struct pq_timing *pq = data;
+    int slot = half_slot(conn);
+    if (slot < 0) {
+        return;
+    }
+    pq[slot].start_ms = PQ_NONE;
+    pq[slot].ready_ms = PQ_NONE;
+#ifdef HAVE_PQ_TIMING
+    int64_t start, ready;
+    if (zmk_pqlink_c_timing(conn, &start, &ready)) {
+        pq[slot].start_ms = ms_after_connect(start, diag[slot].connect_ms);
+        pq[slot].ready_ms = ms_after_connect(ready, diag[slot].connect_ms);
+    }
+#endif
+}
+
 static size_t put7x3(uint8_t *p, uint32_t v) {
     v = MIN(v, 0x1FFFFF);
     p[0] = (v >> 14) & 0x7F;
@@ -301,8 +343,15 @@ static void diag_work_handler(struct k_work *work) {
     memset(rssi, 0x7F, sizeof(rssi));
     bt_conn_foreach(BT_CONN_TYPE_LE, read_half_rssi, rssi);
 
+    struct pq_timing pq[HALVES];
+    for (int i = 0; i < HALVES; i++) {
+        pq[i].start_ms = PQ_NONE;
+        pq[i].ready_ms = PQ_NONE;
+    }
+    bt_conn_foreach(BT_CONN_TYPE_LE, read_pq_timing, pq);
+
     uint32_t now_s = k_uptime_get() / 1000;
-    uint8_t msg[9 + 15 * HALVES];
+    uint8_t msg[9 + PER_HALF * HALVES];
     size_t n = 0;
     msg[n++] = 0xF0;
     msg[n++] = SX_ID;
@@ -321,6 +370,8 @@ static void diag_work_handler(struct k_work *work) {
         n += put7x2(&msg[n], diag[i].latency);
         n += put7x2(&msg[n], diag[i].timeout);
         msg[n++] = rssi[i];
+        n += put7x3(&msg[n], pq[i].start_ms);
+        n += put7x3(&msg[n], pq[i].ready_ms);
     }
     msg[n++] = 0xF7;
     send_sysex(msg, n);

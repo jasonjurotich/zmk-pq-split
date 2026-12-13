@@ -63,6 +63,21 @@ BLE encryption only).
 
 Typing itself is not slowed: one AES-256-GCM per key event.
 
+**2026-12-13, ml-kem 0.3.4 -> 0.3.8:** the handshake needs twice the host stack
+(20 -> 40 KB, test `probe_handshake_stack`), so `ZMK_PQLINK_STACK_SIZE` went to
+96 KB (RAM: XIAO 71 %, halves 58 %). Flashed straight to the keyboard at the
+owner's request (no test pair) and it works; the final board size still needs
+THREAD_ANALYZER on the test pair.
+
+**2026-12-13, reconnect after a XIAO replug (dongle):** keys worked only after
+10-15 s (right) and 15-20 s (left), although the radio link was up in 2-3 s.
+Cause: split latency 30 from the first connect, so every setup round trip (ZMK
+discovery, MTU, pqlink discovery + handshake) waited up to 31 events. Fix: the
+dongle connects with `ZMK_SPLIT_BLE_PREF_LATENCY=0` and pqlink sets 30
+(`ZMK_PQLINK_LATENCY_WHEN_READY`) once a half is keyed. Measured with
+`zmk-battery --diag` (new `pq start=` / `keys=` fields, ms after connect): keys
+work 0.9-1.5 s after the link, 4-5 s from plugging in (Mac and iPhone).
+
 ## 2026-12-04 crash (first flash) and why
 
 The first flash hung the XIAO: USB stayed up, the halves never typed, no
