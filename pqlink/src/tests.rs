@@ -77,12 +77,24 @@ fn seal_open_roundtrip_and_replay() {
   assert_eq!(open(&key, &mut last, 7, &f1, &mut out), Err(ERR_REPLAY));
   let mut f2 = [0u8; 6 + OVERHEAD];
   seal(&key, 2, 7, &plain, &mut f2).unwrap();
-  assert_eq!(open(&key, &mut last, 8, &f2, &mut out), Err(ERR_AUTH), "aad bound");
+  assert_eq!(
+    open(&key, &mut last, 8, &f2, &mut out),
+    Err(ERR_AUTH),
+    "aad bound"
+  );
   let mut bad = f2;
   bad[CTR_LEN] ^= 1;
-  assert_eq!(open(&key, &mut last, 7, &bad, &mut out), Err(ERR_AUTH), "tamper");
+  assert_eq!(
+    open(&key, &mut last, 7, &bad, &mut out),
+    Err(ERR_AUTH),
+    "tamper"
+  );
   let wrong = k(&keys, 1);
-  assert_eq!(open(&wrong, &mut last, 7, &f2, &mut out), Err(ERR_AUTH), "other key");
+  assert_eq!(
+    open(&wrong, &mut last, 7, &f2, &mut out),
+    Err(ERR_AUTH),
+    "other key"
+  );
   open(&key, &mut last, 7, &f2, &mut out).unwrap();
   assert_eq!(last, Some(2));
 }
@@ -103,13 +115,15 @@ fn tampered_msg2_gives_different_keys() {
   assert_ne!(pk, ck);
 }
 
-/// The firmware runs the handshake on a 32 KB stack (CONFIG_ZMK_PQLINK_STACK_SIZE);
-/// both sides plus their buffers need 20 KB on the host (measured
-/// 2026-12-04: 16 KB overflows), so 24 KB here guards the 32 KB margin.
+/// Host stack the handshake needs (both sides plus buffers): 20 KB with
+/// ml-kem 0.3.4 (2026-12-04), 40 KB with ml-kem 0.3.8 (2026-12-13, 36 KB
+/// overflows). This fails first if a crate update grows it again; the
+/// board size (CONFIG_ZMK_PQLINK_STACK_SIZE) comes only from THREAD_ANALYZER
+/// on the test pair, never from this number (see PQLINK.md).
 #[test]
 fn handshake_fits_in_small_stack() {
   std::thread::Builder::new()
-    .stack_size(24 * 1024)
+    .stack_size(40 * 1024)
     .spawn(|| {
       handshake();
     })
@@ -125,7 +139,11 @@ fn shared_bond_agrees_and_differs_from_no_bond() {
   let (pk, ck) = handshake_with(&b, &b);
   assert_eq!(pk, ck);
   assert_ne!(bond_id(&b), [0u8; ID_LEN]);
-  assert_eq!(bond_id(&[0u8; BOND_LEN]), [0u8; ID_LEN], "no bond = zero id");
+  assert_eq!(
+    bond_id(&[0u8; BOND_LEN]),
+    [0u8; ID_LEN],
+    "no bond = zero id"
+  );
 }
 
 /// A relay that runs the exchange with each side but lacks the bond (or has
@@ -185,4 +203,24 @@ fn finish_refuses_wiped_secret() {
     Err(ERR_KEY)
   );
   assert_eq!(again, [0u8; KEYS_LEN]);
+}
+
+/// Probe: does the full handshake fit in PQ_STACK_KB of host stack? An
+/// overflow aborts the process, so run once per size from the shell:
+/// `PQ_STACK_KB=28 cargo test --release probe_handshake_stack -- --ignored`.
+#[test]
+#[ignore]
+fn probe_handshake_stack() {
+  let kb: usize = std::env::var("PQ_STACK_KB")
+    .ok()
+    .and_then(|v| v.parse().ok())
+    .unwrap_or(24);
+  std::thread::Builder::new()
+    .stack_size(kb * 1024)
+    .spawn(|| {
+      handshake();
+    })
+    .unwrap()
+    .join()
+    .unwrap();
 }

@@ -63,6 +63,12 @@ BLE encryption only).
 
 Typing itself is not slowed: one AES-256-GCM per key event.
 
+**2026-12-13, ml-kem 0.3.4 -> 0.3.8:** the handshake needs twice the host stack
+(20 -> 40 KB, test `probe_handshake_stack`), so `ZMK_PQLINK_STACK_SIZE` went to
+96 KB (RAM: XIAO 71 %, halves 58 %). Flashed straight to the keyboard at the
+owner's request (no test pair) and it works; the final board size still needs
+THREAD_ANALYZER on the test pair.
+
 ## 2026-12-04 crash (first flash) and why
 
 The first flash hung the XIAO: USB stayed up, the halves never typed, no

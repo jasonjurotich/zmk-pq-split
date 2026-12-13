@@ -58,7 +58,11 @@ pub unsafe extern "C" fn pqlink_central_finish(
   ctx: *const u8,
   keys: *mut u8,
 ) -> i32 {
-  if secret.is_null() || msg1.is_null() || msg2.is_null() || bond.is_null() || ctx.is_null()
+  if secret.is_null()
+    || msg1.is_null()
+    || msg2.is_null()
+    || bond.is_null()
+    || ctx.is_null()
     || keys.is_null()
   {
     return ERR_ARG;
@@ -117,8 +121,7 @@ pub unsafe extern "C" fn pqlink_open(
   frame_len: usize,
   plain: *mut u8,
 ) -> i32 {
-  if key.is_null() || last.is_null() || have_last.is_null() || frame.is_null() || plain.is_null()
-  {
+  if key.is_null() || last.is_null() || have_last.is_null() || frame.is_null() || plain.is_null() {
     return ERR_ARG;
   }
   if frame_len < OVERHEAD {
