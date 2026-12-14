@@ -1,0 +1,132 @@
+--- a/app/src/split/bluetooth/central.c
++++ b/app/src/split/bluetooth/central.c
+@@ -53,6 +53,7 @@
+ 
+ struct peripheral_slot {
+     enum peripheral_slot_state state;
++    int64_t since_ms; /* uptime when it entered this state (reconnect watchdog) */
+     struct bt_conn *conn;
+     struct bt_gatt_discover_params discover_params;
+     struct bt_gatt_subscribe_params subscribe_params;
+@@ -194,6 +195,7 @@
+         slot->conn = NULL;
+     }
+     slot->state = PERIPHERAL_SLOT_STATE_OPEN;
++    slot->since_ms = k_uptime_get();
+ 
+     // Raise events releasing any active positions from this peripheral
+     for (int i = 0; i < POSITION_STATE_DATA_LEN; i++) {
+@@ -237,6 +239,7 @@
+             // Be sure the slot is fully reinitialized.
+             release_peripheral_slot(i);
+             peripherals[i].state = PERIPHERAL_SLOT_STATE_CONNECTING;
++            peripherals[i].since_ms = k_uptime_get();
+             return i;
+         }
+     }
+@@ -260,6 +263,7 @@
+     }
+ 
+     peripherals[idx].state = PERIPHERAL_SLOT_STATE_CONNECTED;
++    peripherals[idx].since_ms = k_uptime_get();
+     return 0;
+ }
+ 
+@@ -944,13 +948,19 @@
+         return 0;
+     }
+ 
+-    // Start scanning otherwise.
+-    is_scanning = true;
++    // Start scanning otherwise. The flag is set only once the scan really
++    // runs: set before (stock ZMK), one failed start left it stuck and a half
++    // was never searched for again (zmk-ble-midi 2026-12-14, 0x3E drop).
+     int err = bt_le_scan_start(BT_LE_SCAN_PASSIVE, split_central_device_found);
++    if (err == -EALREADY) {
++        is_scanning = true;
++        return 0;
++    }
+     if (err < 0) {
+-        LOG_ERR("Scanning failed to start (err %d)", err);
++        LOG_ERR("Scanning failed to start (err %d), watchdog retries", err);
+         return err;
+     }
++    is_scanning = true;
+ 
+     LOG_DBG("Scanning successfully started");
+     return 0;
+@@ -1191,11 +1201,74 @@
+ 
+ #endif // IS_ENABLED(CONFIG_SETTINGS)
+ 
++/* Reconnect watchdog (zmk-ble-midi, 2026-12-14). The XIAO is replugged between
++ * Mac and iPhone all day, so a missing half must ALWAYS come back, whatever
++ * went wrong: every second, while a half is missing, make sure a scan really
++ * runs (force a restart every few seconds), cancel a connect attempt that
++ * hangs, and drop a half that connected but never got usable (pqlink not
++ * keyed), so it reconnects from scratch. */
++#define RECONNECT_WD_PERIOD K_MSEC(1000)
++#define RECONNECT_WD_RESCAN_MS 3000
++#define RECONNECT_WD_CONNECTING_MS 5000
++#define RECONNECT_WD_NOT_READY_MS 10000
++
++static int64_t reconnect_wd_last_rescan;
++
++static void reconnect_wd_cb(struct k_work *work);
++static K_WORK_DELAYABLE_DEFINE(reconnect_wd_work, reconnect_wd_cb);
++
++static void reconnect_wd_cb(struct k_work *work) {
++    int64_t now = k_uptime_get();
++    bool missing = false, connecting = false;
++
++    for (int i = 0; is_enabled && i < ZMK_SPLIT_BLE_PERIPHERAL_COUNT; i++) {
++        struct peripheral_slot *slot = &peripherals[i];
++        int64_t age = now - slot->since_ms;
++        switch (slot->state) {
++        case PERIPHERAL_SLOT_STATE_OPEN:
++            missing = true;
++            break;
++        case PERIPHERAL_SLOT_STATE_CONNECTING:
++            connecting = true;
++            if (age > RECONNECT_WD_CONNECTING_MS && slot->conn) {
++                LOG_WRN("watchdog: half %d stuck connecting %lld ms, cancelled", i, age);
++                slot->since_ms = now; /* one cancel per period */
++                bt_conn_disconnect(slot->conn, BT_HCI_ERR_REMOTE_USER_TERM_CONN);
++            }
++            break;
++        case PERIPHERAL_SLOT_STATE_CONNECTED:
++#if IS_ENABLED(CONFIG_ZMK_PQLINK)
++            if (age > RECONNECT_WD_NOT_READY_MS && !zmk_pqlink_c_ready(i) && slot->conn) {
++                LOG_WRN("watchdog: half %d connected %lld ms but not keyed, dropped", i, age);
++                slot->since_ms = now;
++                bt_conn_disconnect(slot->conn, BT_HCI_ERR_REMOTE_USER_TERM_CONN);
++            }
++#endif
++            break;
++        }
++    }
++
++    /* Never touch the scanner while a connect is being set up. */
++    if (missing && !connecting) {
++        if (!is_scanning || now - reconnect_wd_last_rescan > RECONNECT_WD_RESCAN_MS) {
++            reconnect_wd_last_rescan = now;
++            if (is_scanning) {
++                bt_le_scan_stop();
++                is_scanning = false;
++            }
++            start_scanning();
++        }
++    }
++
++    k_work_schedule(&reconnect_wd_work, RECONNECT_WD_PERIOD);
++}
++
+ static int zmk_split_bt_central_init(void) {
+     k_work_queue_start(&split_central_split_run_q, split_central_split_run_q_stack,
+                        K_THREAD_STACK_SIZEOF(split_central_split_run_q_stack),
+                        CONFIG_ZMK_BLE_THREAD_PRIORITY, NULL);
+     bt_conn_cb_register(&conn_callbacks);
++    k_work_schedule(&reconnect_wd_work, RECONNECT_WD_PERIOD);
+ 
+ #if IS_ENABLED(CONFIG_SETTINGS)
+     settings_register(&ble_central_settings_handler);

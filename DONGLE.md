@@ -42,6 +42,19 @@ threw a key report away when the USB endpoint stayed busy past 30 ms, so the M6/
 macros lost letters; now the report is retried (up to ~1 s). Dongle-only effect
 (the halves have no USB HID).
 
+## Dongle: a missing half always comes back (2026-12-14)
+
+`patches/zmk-split-reconnect-watchdog.patch` (apply to `zmk/` after `zmk-pqlink.patch`;
+XIAO only). Symptom: after moving the XIAO between iPhone and Mac, every few swaps
+one half (mostly the right one, weaker signal) stayed dead until the next replug.
+The battery log showed why: the half's first connect failed with 0x3E (failed to
+establish, normal radio noise) and the XIAO never tried again. Stock ZMK sets
+`is_scanning = true` BEFORE `bt_le_scan_start`; one failed start left the flag stuck,
+so it never scanned for that half again. Fix: the flag is set only on success, plus a
+1 s watchdog: while a half is missing it forces a scan restart every 3 s, cancels a
+connect stuck over 5 s, and drops a half connected 10 s without a keyed pqlink.
+Tested the same day: 0x3E twice in 4 Mac starts, the half came back ~1 s later both times.
+
 ## Halves: power (2026-11-27)
 
 Both halves are built with `corne5-config/dongle-halves.conf` + `dongle-halves.overlay`
