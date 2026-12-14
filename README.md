@@ -120,6 +120,14 @@ ZMK patches (apply to a fresh workspace's `zmk/` with `git apply`):
 endpoint stayed busy past 30 ms (missing letters in the M6/M7 macros); now it retries.
 `patches/zmk-battery-report-while-idle.patch` (2026-11-28): keep measuring the battery while
 idle (stock ZMK froze the % whenever nobody typed).
+`patches/zmk-split-reconnect-watchdog.patch` (2026-12-14, apply after `zmk-pqlink.patch`):
+stock ZMK set `is_scanning` before `bt_le_scan_start`, so one failed start (e.g. after a
+0x3E "failed to establish" drop) stopped the central from ever scanning for that half
+again: the half stayed dead until a reboot. Now the flag is set only on success, and a
+1 s watchdog forces a rescan every 3 s while a half is missing, cancels connects stuck
+over 5 s and drops a half connected 10 s without a keyed pqlink. Tested on hardware
+only in option B (XIAO, see DONGLE.md on branch `dongle`); in option A (left half =
+central) it is built in but NOT tested on the boards yet.
 
 Known limits / ideas not done: Mac direct BLE stays 15 ms (use the bridge); constant
 ~3 ms would need a 2.4 GHz (Nordic ESB) link instead of BLE; halves run `ZMK_SLEEP=n`
