@@ -10,6 +10,76 @@
  */
 
 
+/*
+ * Chat box keys (mouse layer, owner 2026-12-24): one key puts the iPhone's
+ * pointer in a chat app's text box and clicks. iOS replays an AssistiveTouch
+ * gesture where the pointer IS, so the macro moves the pointer itself: push it
+ * into the bottom left corner (a known place), go right, go up, click.
+ * Needs AssistiveTouch ON. Measured on the iPhone 16 Pro Max, portrait, screen
+ * 440 x 956 points, on-screen keyboard closed; middle of the box, points up:
+ *   low  60: Telegram, Messenger, WhatsApp Business, Gemini, Google Chat,
+ *            Instagram, Discord (their boxes share only 56-65)
+ *   mid 112: Slack        high 164: Claude
+ * Tuning: only the four *_MS values. One step every 10 ms, so use n x 10 + 5:
+ * the 5 keeps the number of steps the same every time. The points per step
+ * depend on iOS (tracking speed), so they are found by testing.
+ * First flash: 12, 22, 33 steps up landed at 39, 53, 71 points, so
+ * points up = 21 + 1.52 x steps (the corner itself stops about 21 up).
+ * Second flash: heights exact (60, 112). 20 steps right landed at x = 173, on
+ * Messenger's mic; 27 steps = about 230. All the low boxes share x 188-264.
+ */
+#define AIM_CORNER MOVE(-4000, 4000)
+#define AIM_RIGHT  MOVE_X(2000)
+#define AIM_UP     MOVE_Y(-500)
+#define AIM_CORNER_MS 505
+#define AIM_RIGHT_MS  275
+#define AIM_LOW_MS    265
+#define AIM_MID_MS    605
+#define AIM_HIGH_MS   945
+
+#define AIM_MACRO(name, up_ms)                                                 \
+    name: name {                                                               \
+        compatible = "zmk,behavior-macro";                                     \
+        #binding-cells = <0>;                                                  \
+        wait-ms = <20>;                                                        \
+        tap-ms = <30>;                                                         \
+        bindings = <&macro_wait_time AIM_CORNER_MS>,                           \
+            <&macro_press &aim AIM_CORNER>,                                    \
+            <&macro_wait_time 20>, <&macro_release &aim AIM_CORNER>,           \
+            <&macro_wait_time AIM_RIGHT_MS>, <&macro_press &aim AIM_RIGHT>,    \
+            <&macro_wait_time 20>, <&macro_release &aim AIM_RIGHT>,            \
+            <&macro_wait_time up_ms>, <&macro_press &aim AIM_UP>,              \
+            <&macro_wait_time 60>, <&macro_release &aim AIM_UP>,               \
+            <&macro_tap &mkp LCLK>;                                            \
+    };
+
+/ {
+    behaviors {
+        /* Like &mmv but constant speed: the same press = the same distance. */
+        aim: aim {
+            compatible = "zmk,behavior-input-two-axis";
+            #binding-cells = <1>;
+            x-input-code = <INPUT_REL_X>;
+            y-input-code = <INPUT_REL_Y>;
+            trigger-period-ms = <10>;
+            delay-ms = <0>;
+            time-to-max-speed-ms = <0>;
+            acceleration-exponent = <0>;
+        };
+    };
+
+    aim_input_listener: aim_input_listener {
+        compatible = "zmk,input-listener";
+        device = <&aim>;
+    };
+
+    macros {
+        AIM_MACRO(box_low, AIM_LOW_MS)
+        AIM_MACRO(box_mid, AIM_MID_MS)
+        AIM_MACRO(box_high, AIM_HIGH_MS)
+    };
+};
+
 / {
     macros {
         /* M0: Alt + 2 0 1 3 */

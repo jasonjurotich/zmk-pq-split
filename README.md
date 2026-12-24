@@ -38,6 +38,10 @@ USB MIDI to the Mac. See [DONGLE.md](DONGLE.md).
 
 ## The real layout: `corne5-config/` (5-column Corne, split)
 
+**Chat box keys (2026-12-24)**: on the mouse layer, R / F / V click into the text
+box of the iPhone's chat apps (Claude / Slack / Messenger, WhatsApp and others).
+Table, setup and tuning: `corne5-config/PORT_NOTES.md`, "Chat box keys".
+
 The owner's Unicorne v8 Vial layout
 (`boardsource-unicorne-vial/vial-layout/unicorne-2026-10-20-sweep-notes-v8.vil`)
 ported to ZMK. Details and every mapping decision: `corne5-config/PORT_NOTES.md`.
