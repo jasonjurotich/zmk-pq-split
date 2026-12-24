@@ -57,6 +57,10 @@ The "STATE WHEN PARKED" table below describes option A as of 2026-11-21.
 
 Layout/keymap commits go to BOTH branches (cherry-pick). Switching = settings_reset + flash.
 
+**Since 2026-12-24 Zephyr and Mbed TLS are our patched forks: read [`ZEPHYR_FORKS.md`](ZEPHYR_FORKS.md)
+before `west update`.** The serials in the next table are the OLD controllers; since 2026-11-30
+they are left `BE0E7B66AAE8E06B`, right `62B8E72A15353F88`.
+
 ## STATE WHEN PARKED (2026-11-21) — read this first when resuming
 
 Everything below was built AND tested on the real boards. Boards are switched off,
