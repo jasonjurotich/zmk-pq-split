@@ -196,6 +196,33 @@ Differences from QMK, all plumbing:
   chord Note Offs carry 0, like `chords.c`.
 - Not persisted across reboots: same as QMK (`midi_init()` at boot).
 
+## Chat box keys for the iPhone (2026-12-24, works)
+
+Mouse layer, left hand, 4th letter column. They replaced mouse buttons 5, 3, 4.
+One press moves the iPhone's pointer into the chat's text box and clicks:
+
+| Key (QWERTY) | Macro | Points up | Apps |
+|---|---|---|---|
+| R | `&box_high` | 164 | Claude |
+| F | `&box_mid` | 112 | Slack |
+| V | `&box_low` | 60 | Messenger, Telegram, WhatsApp, Gemini, Google Chat, Instagram, Discord |
+
+- **iPhone**: Settings > Accessibility > Touch > AssistiveTouch ON; keyboard
+  plugged in (so the on-screen keyboard is closed), upright, a chat open. On a
+  chat list the same click hits a tab or the search box.
+- **How**: push the pointer into the bottom left corner (a known place), then
+  right, then up, click (`macros.dtsi`, behavior `&aim`: constant speed). R
+  takes ~2 s. An AssistiveTouch custom gesture cannot do this: iOS plays it
+  where the pointer is, not where it was recorded.
+- **An app moved its box, or another phone**: change only the `AIM_*_MS`
+  values. Steps = ms / 10 (keep the final 5). Up: points = 21 + 1.52 x steps.
+  Right: 20 steps = x 173, 27 = ~230 (computed; Messenger's box starts at
+  188). These depend on the phone's Tracking Speed: leave it as it is.
+- **Measured** on the iPhone 16 Pro Max (440 x 956 points) with an Xcode UI
+  test that only reads the text boxes; a test screen showed the clicks at
+  exactly 60 and 112. R (164) was checked by hand only.
+- `dongle`: only the XIAO needs flashing. `main`: the left half.
+
 ## Mouse
 
 QMK (non-kinetic mousekeys) moves `MOVE_DELTA × max_speed` = 8 × 10 = 80 units
