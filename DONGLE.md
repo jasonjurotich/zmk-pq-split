@@ -17,6 +17,8 @@ left half  --BLE split 7.5 ms-->                 --USB HID + USB MIDI--> Mac
 right half --BLE split 7.5 ms-->                 --BLE HID + BLE-MIDI--> iPhone/iPad/Mac
 ```
 
+**Zephyr and Mbed TLS are our patched forks since 2026-12-24: read `ZEPHYR_FORKS.md` before `west update`.**
+
 ## Battery of the halves from the terminal (2026-11-24)
 
 On USB the Mac sees a wired keyboard and shows no battery. Run **`zmk-battery`**
