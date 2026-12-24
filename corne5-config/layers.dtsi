@@ -42,9 +42,9 @@
         mouse {
             display-name = "Mouse";
             bindings = <
-&trans &m5            &trans        &m12          &trans        &trans        &m9           &mkp LCLK     &mkp RCLK       &m2           &m1           &trans
-&trans &trans         &trans        &m10          &trans        &trans        &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_UP  &mmv MOVE_RIGHT &kp RET    &trans
-&trans &trans         &trans        &m11          &trans        &trans        &msc SCRL_LEFT &msc SCRL_DOWN &msc SCRL_UP  &msc SCRL_RIGHT &m3        &trans
+&trans &m5            &trans        &m12          &mkp MB5     &trans        &m9           &mkp LCLK     &mkp RCLK       &m2           &m1           &trans
+&trans &trans         &trans        &m10          &mkp MB3     &trans        &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_UP  &mmv MOVE_RIGHT &kp RET    &trans
+&trans &trans         &trans        &m11          &mkp MB4     &trans        &msc SCRL_LEFT &msc SCRL_DOWN &msc SCRL_UP  &msc SCRL_RIGHT &m3        &trans
                                     &none         &trans        &trans        &trans        &mkp LCLK     &none
             >;
         };
