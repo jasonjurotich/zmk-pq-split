@@ -58,7 +58,13 @@ fn main() {
   let now = jiff::ZonedDateTime::now()
     .strftime("%Y-%m-%d %H:%M:%S")
     .to_string();
-  let row = match dongle_query::query("ZMK MIDI", &diag::REQUEST, diag::parse) {
+  // The Rust firmware calls its port "Corne MIDI" and answers the same.
+  let ask = |port| dongle_query::query(port, &diag::REQUEST, diag::parse);
+  let answer = match ask("ZMK MIDI") {
+    Err(dongle_query::QueryError::NoPort) => ask("Corne MIDI"),
+    other => other,
+  };
+  let row = match answer {
     Ok(d) => {
       let left = d.halves.iter().find(|h| h.side == 1);
       let right = d.halves.iter().find(|h| h.side == 2);
