@@ -2,7 +2,8 @@
 //! is plugged into this Mac by USB (dongle mode).
 //!
 //! Over USB the Mac sees a wired keyboard and shows no battery, so we ask the
-//! dongle on its USB MIDI port ("ZMK MIDI"): request `F0 7D 5A 01 F7`, reply
+//! dongle on its USB MIDI port ("ZMK MIDI", or
+//! "Corne MIDI" with the Rust firmware): request `F0 7D 5A 01 F7`, reply
 //! `F0 7D 5A 02 N {side conn level}xN F7` (firmware: src/battery_sysex.c).
 //! Usage: `zmk-battery` (any part of the MIDI port name: `zmk-battery <name>`).
 //! `zmk-battery --diag`: link diagnostics per half (connects, last drop
@@ -58,11 +59,12 @@ fn label(side: u8, slot: usize) -> String {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
   let args: Vec<String> = std::env::args().skip(1).collect();
   let diag_mode = args.iter().any(|a| a == "--diag");
-  let wanted = args
-    .iter()
-    .find(|a| !a.starts_with("--"))
-    .cloned()
-    .unwrap_or_else(|| "ZMK MIDI".to_string());
+  // The Rust firmware calls its port "Corne MIDI" and answers the same.
+  let wanted: Vec<&str> = match args.iter().find(|a| !a.starts_with("--")) {
+    Some(name) => vec![name],
+    None => vec!["ZMK MIDI", "Corne MIDI"],
+  };
+  let is_wanted = |name: String| wanted.iter().any(|w| name.contains(w));
 
   let mut input = MidiInput::new("zmk-battery-in")?;
   input.ignore(Ignore::None); // midir drops SysEx unless told otherwise
@@ -71,14 +73,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
   let in_port = input
     .ports()
     .into_iter()
-    .find(|p| input.port_name(p).is_ok_and(|n| n.contains(&wanted)));
+    .find(|p| input.port_name(p).is_ok_and(is_wanted));
   let out_port = output
     .ports()
     .into_iter()
-    .find(|p| output.port_name(p).is_ok_and(|n| n.contains(&wanted)));
+    .find(|p| output.port_name(p).is_ok_and(is_wanted));
   let (Some(in_port), Some(out_port)) = (in_port, out_port) else {
     // No dongle on USB: classic mode (left half = central over Bluetooth).
-    return classic_mode(&wanted);
+    return classic_mode(wanted[0]);
   };
 
   if diag_mode {
