@@ -413,3 +413,252 @@
 [2m2026-12-26T19:39:44.868349Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m DEBUG "WakaTime heartbeat sent for: /Users/jasonjurotich/Library/Application Support/rumouse/config.toml"
 [2m2026-12-26T19:39:44.868379Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat sent successfully for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
 [2m2026-12-26T19:39:44.868384Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling completed for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.228428Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.228443Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.228448Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.293289Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.293304Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.293307Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.484279Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.484287Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.484290Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.845892Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.845900Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.845904Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.849439Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.849444Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:10.849447Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:12.825315Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:12.825344Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:12.825355Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:12.899117Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:12.899137Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:12.899146Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:13.504847Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:13.504863Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:13.504870Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:13.848356Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:13.848377Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:13.848384Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:13.866400Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:13.866429Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:13.866440Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:14.774092Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:14.774107Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:14.774114Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:14.782027Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m (did_save) event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:14.782037Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Attempting to update Zellij tab name for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:14.782145Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Start path is a file, using its parent directory: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private/rumouse.toml"
+[2m2026-12-26T19:40:14.782154Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Starting search for Cargo.toml from directory: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private"
+[2m2026-12-26T19:40:14.782167Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private/Cargo.toml"
+[2m2026-12-26T19:40:14.782180Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/RUSTDEV/Cargo.toml"
+[2m2026-12-26T19:40:14.782192Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/Cargo.toml"
+[2m2026-12-26T19:40:14.782197Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Cargo.toml"
+[2m2026-12-26T19:40:14.782206Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/Cargo.toml"
+[2m2026-12-26T19:40:14.782211Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Cargo.toml"
+[2m2026-12-26T19:40:14.782217Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m Could not get parent directory for "/". Stopping search.
+[2m2026-12-26T19:40:14.782221Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m Cargo.toml not found in ancestor directories. Using starting directory for basename: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private"
+[2m2026-12-26T19:40:14.782230Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Calculated basename: full_rust_terminal_config_private
+[2m2026-12-26T19:40:14.782236Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Determined project basename for Zellij: full_rust_terminal_config_private
+[2m2026-12-26T19:40:14.782251Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Not inside a Zellij session, skipping tab rename.
+[2m2026-12-26T19:40:14.782255Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:14.782267Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m WakaTime: (WARN) Language ID 'toml' not explicitly recognized. Defaulting to 'Rust'.
+[2m2026-12-26T19:40:14.782271Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Preparing to send Wakatime heartbeat.
+[2m2026-12-26T19:40:14.782431Z[0m [34mDEBUG[0m [2mwakatimehelix::apikey[0m[2m:[0m WakaTime API key read from cfg. [3mcfg[0m[2m=[0m/Users/jasonjurotich/.wakatime.cfg
+[2m2026-12-26T19:40:14.782440Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Prepared Authorization header.
+[2m2026-12-26T19:40:14.782445Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Determined entity path. [3mentity[0m[2m=[0m/Users/jasonjurotich/Library/Application Support/rumouse/config.toml
+[2m2026-12-26T19:40:14.782449Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Using editor version for heartbeat. [3meditor_version[0m[2m=[0m25.07.1 (ffcec2ed)
+[2m2026-12-26T19:40:14.782457Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Hostname retrieval result: Ok("192.168.0.130")
+[2m2026-12-26T19:40:14.782460Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Hostname OsString: "192.168.0.130"
+[2m2026-12-26T19:40:14.782463Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Using machine name: 192.168.0.130
+[2m2026-12-26T19:40:14.782477Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Prepared heartbeat payload. [3mpayload[0m[2m=[0mObject {"category": String("coding"), "editor": String("Helix"), "editor_version": String("25.07.1 (ffcec2ed)"), "entity": String("/Users/jasonjurotich/Library/Application Support/rumouse/config.toml"), "hostname": String("192.168.0.130"), "is_write": Bool(true), "language": String("Rust"), "machine_name_once": String("192.168.0.130"), "plugin": String("helix-wakatime/0.1.0"), "project": String("full_rust_terminal_config_private"), "time": Number(1798314014.7824461), "type": String("file")}
+[2m2026-12-26T19:40:14.782490Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m DEBUG this is user_agent "wakatime/0.1.0 (macos) Helix/25.07.1 (ffcec2ed) helix-wakatime/0.1.0"
+[2m2026-12-26T19:40:14.782505Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Added X-Machine-Name header: 192.168.0.130
+[2m2026-12-26T19:40:15.037536Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m DEBUG "WakaTime heartbeat sent for: /Users/jasonjurotich/Library/Application Support/rumouse/config.toml"
+[2m2026-12-26T19:40:15.037586Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat sent successfully for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:15.037598Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling completed for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:25.096558Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:25.096581Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:25.096590Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:25.168550Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:25.168570Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:25.168580Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:25.664314Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:25.664339Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:25.664349Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:25.682400Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:25.682420Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:25.682429Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:26.489720Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m (did_save) event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:26.489731Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Attempting to update Zellij tab name for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:26.489840Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Start path is a file, using its parent directory: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private/rumouse.toml"
+[2m2026-12-26T19:40:26.489848Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Starting search for Cargo.toml from directory: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private"
+[2m2026-12-26T19:40:26.489855Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private/Cargo.toml"
+[2m2026-12-26T19:40:26.489864Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/RUSTDEV/Cargo.toml"
+[2m2026-12-26T19:40:26.489870Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/Cargo.toml"
+[2m2026-12-26T19:40:26.489876Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Cargo.toml"
+[2m2026-12-26T19:40:26.489882Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/Cargo.toml"
+[2m2026-12-26T19:40:26.489887Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Cargo.toml"
+[2m2026-12-26T19:40:26.489892Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m Could not get parent directory for "/". Stopping search.
+[2m2026-12-26T19:40:26.489896Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m Cargo.toml not found in ancestor directories. Using starting directory for basename: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private"
+[2m2026-12-26T19:40:26.489903Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Calculated basename: full_rust_terminal_config_private
+[2m2026-12-26T19:40:26.489906Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Determined project basename for Zellij: full_rust_terminal_config_private
+[2m2026-12-26T19:40:26.489911Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Not inside a Zellij session, skipping tab rename.
+[2m2026-12-26T19:40:26.489915Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:26.489925Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m WakaTime: (WARN) Language ID 'toml' not explicitly recognized. Defaulting to 'Rust'.
+[2m2026-12-26T19:40:26.489928Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Preparing to send Wakatime heartbeat.
+[2m2026-12-26T19:40:26.490175Z[0m [34mDEBUG[0m [2mwakatimehelix::apikey[0m[2m:[0m WakaTime API key read from cfg. [3mcfg[0m[2m=[0m/Users/jasonjurotich/.wakatime.cfg
+[2m2026-12-26T19:40:26.490185Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Prepared Authorization header.
+[2m2026-12-26T19:40:26.490192Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Determined entity path. [3mentity[0m[2m=[0m/Users/jasonjurotich/Library/Application Support/rumouse/config.toml
+[2m2026-12-26T19:40:26.490196Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Using editor version for heartbeat. [3meditor_version[0m[2m=[0m25.07.1 (ffcec2ed)
+[2m2026-12-26T19:40:26.490205Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Hostname retrieval result: Ok("192.168.0.130")
+[2m2026-12-26T19:40:26.490208Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Hostname OsString: "192.168.0.130"
+[2m2026-12-26T19:40:26.490210Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Using machine name: 192.168.0.130
+[2m2026-12-26T19:40:26.490225Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Prepared heartbeat payload. [3mpayload[0m[2m=[0mObject {"category": String("coding"), "editor": String("Helix"), "editor_version": String("25.07.1 (ffcec2ed)"), "entity": String("/Users/jasonjurotich/Library/Application Support/rumouse/config.toml"), "hostname": String("192.168.0.130"), "is_write": Bool(true), "language": String("Rust"), "machine_name_once": String("192.168.0.130"), "plugin": String("helix-wakatime/0.1.0"), "project": String("full_rust_terminal_config_private"), "time": Number(1798314026.490193), "type": String("file")}
+[2m2026-12-26T19:40:26.490230Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m DEBUG this is user_agent "wakatime/0.1.0 (macos) Helix/25.07.1 (ffcec2ed) helix-wakatime/0.1.0"
+[2m2026-12-26T19:40:26.490248Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Added X-Machine-Name header: 192.168.0.130
+[2m2026-12-26T19:40:26.746287Z[0m [33m WARN[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat skipped by API (Status: 202): {"id": "00000000-0000-4000-a000-000000000000", "skip": "Too many duplicate heartbeats."}
+[2m2026-12-26T19:40:26.746320Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat sent successfully for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:26.746332Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling completed for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:45.610822Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:45.610851Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:45.610866Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:46.051291Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:46.051311Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:46.051320Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:47.284801Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m (did_save) event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:47.284813Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Attempting to update Zellij tab name for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:47.284921Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Start path is a file, using its parent directory: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private/rumouse.toml"
+[2m2026-12-26T19:40:47.284930Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Starting search for Cargo.toml from directory: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private"
+[2m2026-12-26T19:40:47.284936Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private/Cargo.toml"
+[2m2026-12-26T19:40:47.284952Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/RUSTDEV/Cargo.toml"
+[2m2026-12-26T19:40:47.284959Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/Cargo.toml"
+[2m2026-12-26T19:40:47.284966Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Cargo.toml"
+[2m2026-12-26T19:40:47.284978Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/Cargo.toml"
+[2m2026-12-26T19:40:47.284983Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Cargo.toml"
+[2m2026-12-26T19:40:47.284988Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m Could not get parent directory for "/". Stopping search.
+[2m2026-12-26T19:40:47.284993Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m Cargo.toml not found in ancestor directories. Using starting directory for basename: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private"
+[2m2026-12-26T19:40:47.284998Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Calculated basename: full_rust_terminal_config_private
+[2m2026-12-26T19:40:47.285002Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Determined project basename for Zellij: full_rust_terminal_config_private
+[2m2026-12-26T19:40:47.285008Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Not inside a Zellij session, skipping tab rename.
+[2m2026-12-26T19:40:47.285014Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:47.285030Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m WakaTime: (WARN) Language ID 'toml' not explicitly recognized. Defaulting to 'Rust'.
+[2m2026-12-26T19:40:47.285034Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Preparing to send Wakatime heartbeat.
+[2m2026-12-26T19:40:47.285301Z[0m [34mDEBUG[0m [2mwakatimehelix::apikey[0m[2m:[0m WakaTime API key read from cfg. [3mcfg[0m[2m=[0m/Users/jasonjurotich/.wakatime.cfg
+[2m2026-12-26T19:40:47.285312Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Prepared Authorization header.
+[2m2026-12-26T19:40:47.285321Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Determined entity path. [3mentity[0m[2m=[0m/Users/jasonjurotich/Library/Application Support/rumouse/config.toml
+[2m2026-12-26T19:40:47.285325Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Using editor version for heartbeat. [3meditor_version[0m[2m=[0m25.07.1 (ffcec2ed)
+[2m2026-12-26T19:40:47.285335Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Hostname retrieval result: Ok("192.168.0.130")
+[2m2026-12-26T19:40:47.285338Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Hostname OsString: "192.168.0.130"
+[2m2026-12-26T19:40:47.285341Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Using machine name: 192.168.0.130
+[2m2026-12-26T19:40:47.285357Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Prepared heartbeat payload. [3mpayload[0m[2m=[0mObject {"category": String("coding"), "editor": String("Helix"), "editor_version": String("25.07.1 (ffcec2ed)"), "entity": String("/Users/jasonjurotich/Library/Application Support/rumouse/config.toml"), "hostname": String("192.168.0.130"), "is_write": Bool(true), "language": String("Rust"), "machine_name_once": String("192.168.0.130"), "plugin": String("helix-wakatime/0.1.0"), "project": String("full_rust_terminal_config_private"), "time": Number(1798314047.285322), "type": String("file")}
+[2m2026-12-26T19:40:47.285364Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m DEBUG this is user_agent "wakatime/0.1.0 (macos) Helix/25.07.1 (ffcec2ed) helix-wakatime/0.1.0"
+[2m2026-12-26T19:40:47.285383Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Added X-Machine-Name header: 192.168.0.130
+[2m2026-12-26T19:40:47.527037Z[0m [33m WARN[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat skipped by API (Status: 202): {"id": "00000000-0000-4000-a000-000000000000", "skip": "Too many duplicate heartbeats."}
+[2m2026-12-26T19:40:47.527077Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat sent successfully for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:40:47.527089Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling completed for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:17.228402Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:17.228469Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:17.228485Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:17.659731Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:17.659750Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:17.659758Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:18.701002Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m (did_save) event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:18.701016Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Attempting to update Zellij tab name for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:18.701161Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Start path is a file, using its parent directory: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private/rumouse.toml"
+[2m2026-12-26T19:42:18.701176Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Starting search for Cargo.toml from directory: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private"
+[2m2026-12-26T19:42:18.701194Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private/Cargo.toml"
+[2m2026-12-26T19:42:18.701205Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/RUSTDEV/Cargo.toml"
+[2m2026-12-26T19:42:18.701216Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/Cargo.toml"
+[2m2026-12-26T19:42:18.701221Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Cargo.toml"
+[2m2026-12-26T19:42:18.701234Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/Cargo.toml"
+[2m2026-12-26T19:42:18.701239Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Cargo.toml"
+[2m2026-12-26T19:42:18.701244Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m Could not get parent directory for "/". Stopping search.
+[2m2026-12-26T19:42:18.701248Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m Cargo.toml not found in ancestor directories. Using starting directory for basename: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private"
+[2m2026-12-26T19:42:18.701253Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Calculated basename: full_rust_terminal_config_private
+[2m2026-12-26T19:42:18.701257Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Determined project basename for Zellij: full_rust_terminal_config_private
+[2m2026-12-26T19:42:18.701267Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Not inside a Zellij session, skipping tab rename.
+[2m2026-12-26T19:42:18.701273Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:18.701296Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m WakaTime: (WARN) Language ID 'toml' not explicitly recognized. Defaulting to 'Rust'.
+[2m2026-12-26T19:42:18.701300Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Preparing to send Wakatime heartbeat.
+[2m2026-12-26T19:42:18.701556Z[0m [34mDEBUG[0m [2mwakatimehelix::apikey[0m[2m:[0m WakaTime API key read from cfg. [3mcfg[0m[2m=[0m/Users/jasonjurotich/.wakatime.cfg
+[2m2026-12-26T19:42:18.701574Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Prepared Authorization header.
+[2m2026-12-26T19:42:18.701580Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Determined entity path. [3mentity[0m[2m=[0m/Users/jasonjurotich/Library/Application Support/rumouse/config.toml
+[2m2026-12-26T19:42:18.701595Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Using editor version for heartbeat. [3meditor_version[0m[2m=[0m25.07.1 (ffcec2ed)
+[2m2026-12-26T19:42:18.701608Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Hostname retrieval result: Ok("192.168.0.130")
+[2m2026-12-26T19:42:18.701611Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Hostname OsString: "192.168.0.130"
+[2m2026-12-26T19:42:18.701614Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Using machine name: 192.168.0.130
+[2m2026-12-26T19:42:18.701635Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Prepared heartbeat payload. [3mpayload[0m[2m=[0mObject {"category": String("coding"), "editor": String("Helix"), "editor_version": String("25.07.1 (ffcec2ed)"), "entity": String("/Users/jasonjurotich/Library/Application Support/rumouse/config.toml"), "hostname": String("192.168.0.130"), "is_write": Bool(true), "language": String("Rust"), "machine_name_once": String("192.168.0.130"), "plugin": String("helix-wakatime/0.1.0"), "project": String("full_rust_terminal_config_private"), "time": Number(1798314138.7015831), "type": String("file")}
+[2m2026-12-26T19:42:18.701647Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m DEBUG this is user_agent "wakatime/0.1.0 (macos) Helix/25.07.1 (ffcec2ed) helix-wakatime/0.1.0"
+[2m2026-12-26T19:42:18.701679Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Added X-Machine-Name header: 192.168.0.130
+[2m2026-12-26T19:42:18.951760Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m DEBUG "WakaTime heartbeat sent for: /Users/jasonjurotich/Library/Application Support/rumouse/config.toml"
+[2m2026-12-26T19:42:18.951814Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat sent successfully for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:18.951826Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling completed for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:28.875665Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:28.875698Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:28.875714Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:29.643393Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m (did_save) event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:29.643410Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Attempting to update Zellij tab name for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:29.643526Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Start path is a file, using its parent directory: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private/rumouse.toml"
+[2m2026-12-26T19:42:29.643535Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Starting search for Cargo.toml from directory: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private"
+[2m2026-12-26T19:42:29.643541Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private/Cargo.toml"
+[2m2026-12-26T19:42:29.643554Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/RUSTDEV/Cargo.toml"
+[2m2026-12-26T19:42:29.643561Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/Cargo.toml"
+[2m2026-12-26T19:42:29.643567Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Cargo.toml"
+[2m2026-12-26T19:42:29.643573Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/Cargo.toml"
+[2m2026-12-26T19:42:29.643579Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Cargo.toml"
+[2m2026-12-26T19:42:29.643585Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m Could not get parent directory for "/". Stopping search.
+[2m2026-12-26T19:42:29.643589Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m Cargo.toml not found in ancestor directories. Using starting directory for basename: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private"
+[2m2026-12-26T19:42:29.643595Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Calculated basename: full_rust_terminal_config_private
+[2m2026-12-26T19:42:29.643598Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Determined project basename for Zellij: full_rust_terminal_config_private
+[2m2026-12-26T19:42:29.643606Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Not inside a Zellij session, skipping tab rename.
+[2m2026-12-26T19:42:29.643610Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:29.643627Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m WakaTime: (WARN) Language ID 'toml' not explicitly recognized. Defaulting to 'Rust'.
+[2m2026-12-26T19:42:29.643631Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Preparing to send Wakatime heartbeat.
+[2m2026-12-26T19:42:29.643878Z[0m [34mDEBUG[0m [2mwakatimehelix::apikey[0m[2m:[0m WakaTime API key read from cfg. [3mcfg[0m[2m=[0m/Users/jasonjurotich/.wakatime.cfg
+[2m2026-12-26T19:42:29.643889Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Prepared Authorization header.
+[2m2026-12-26T19:42:29.643894Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Determined entity path. [3mentity[0m[2m=[0m/Users/jasonjurotich/Library/Application Support/rumouse/config.toml
+[2m2026-12-26T19:42:29.643899Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Using editor version for heartbeat. [3meditor_version[0m[2m=[0m25.07.1 (ffcec2ed)
+[2m2026-12-26T19:42:29.643911Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Hostname retrieval result: Ok("192.168.0.130")
+[2m2026-12-26T19:42:29.643918Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Hostname OsString: "192.168.0.130"
+[2m2026-12-26T19:42:29.643921Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Using machine name: 192.168.0.130
+[2m2026-12-26T19:42:29.643938Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Prepared heartbeat payload. [3mpayload[0m[2m=[0mObject {"category": String("coding"), "editor": String("Helix"), "editor_version": String("25.07.1 (ffcec2ed)"), "entity": String("/Users/jasonjurotich/Library/Application Support/rumouse/config.toml"), "hostname": String("192.168.0.130"), "is_write": Bool(true), "language": String("Rust"), "machine_name_once": String("192.168.0.130"), "plugin": String("helix-wakatime/0.1.0"), "project": String("full_rust_terminal_config_private"), "time": Number(1798314149.643896), "type": String("file")}
+[2m2026-12-26T19:42:29.643945Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m DEBUG this is user_agent "wakatime/0.1.0 (macos) Helix/25.07.1 (ffcec2ed) helix-wakatime/0.1.0"
+[2m2026-12-26T19:42:29.643969Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Added X-Machine-Name header: 192.168.0.130
+[2m2026-12-26T19:42:29.887773Z[0m [33m WARN[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat skipped by API (Status: 202): {"id": "00000000-0000-4000-a000-000000000000", "skip": "Too many duplicate heartbeats."}
+[2m2026-12-26T19:42:29.887807Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat sent successfully for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:29.887819Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling completed for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:34.425456Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m did_change event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:34.425481Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:34.425491Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat throttled for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:35.868137Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m (did_save) event for: file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:35.868154Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Attempting to update Zellij tab name for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:35.868294Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Start path is a file, using its parent directory: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private/rumouse.toml"
+[2m2026-12-26T19:42:35.868305Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Starting search for Cargo.toml from directory: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private"
+[2m2026-12-26T19:42:35.868313Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private/Cargo.toml"
+[2m2026-12-26T19:42:35.868328Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/RUSTDEV/Cargo.toml"
+[2m2026-12-26T19:42:35.868338Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Documents/Cargo.toml"
+[2m2026-12-26T19:42:35.868346Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/jasonjurotich/Cargo.toml"
+[2m2026-12-26T19:42:35.868353Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Users/Cargo.toml"
+[2m2026-12-26T19:42:35.868361Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Checking for Cargo.toml at: "/Cargo.toml"
+[2m2026-12-26T19:42:35.868369Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m Could not get parent directory for "/". Stopping search.
+[2m2026-12-26T19:42:35.868375Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m Cargo.toml not found in ancestor directories. Using starting directory for basename: "/Users/jasonjurotich/Documents/RUSTDEV/full_rust_terminal_config_private"
+[2m2026-12-26T19:42:35.868381Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Calculated basename: full_rust_terminal_config_private
+[2m2026-12-26T19:42:35.868387Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Determined project basename for Zellij: full_rust_terminal_config_private
+[2m2026-12-26T19:42:35.868395Z[0m [34mDEBUG[0m [2mwakatimehelix::project[0m[2m:[0m Not inside a Zellij session, skipping tab rename.
+[2m2026-12-26T19:42:35.868402Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling starting for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:35.868418Z[0m [33m WARN[0m [2mwakatimehelix::project[0m[2m:[0m WakaTime: (WARN) Language ID 'toml' not explicitly recognized. Defaulting to 'Rust'.
+[2m2026-12-26T19:42:35.868422Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Preparing to send Wakatime heartbeat.
+[2m2026-12-26T19:42:35.868498Z[0m [34mDEBUG[0m [2mwakatimehelix::apikey[0m[2m:[0m WakaTime API key read from cfg. [3mcfg[0m[2m=[0m/Users/jasonjurotich/.wakatime.cfg
+[2m2026-12-26T19:42:35.868505Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Prepared Authorization header.
+[2m2026-12-26T19:42:35.868511Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Determined entity path. [3mentity[0m[2m=[0m/Users/jasonjurotich/Library/Application Support/rumouse/config.toml
+[2m2026-12-26T19:42:35.868515Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m Using editor version for heartbeat. [3meditor_version[0m[2m=[0m25.07.1 (ffcec2ed)
+[2m2026-12-26T19:42:35.868525Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Hostname retrieval result: Ok("192.168.0.130")
+[2m2026-12-26T19:42:35.868528Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Hostname OsString: "192.168.0.130"
+[2m2026-12-26T19:42:35.868531Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Using machine name: 192.168.0.130
+[2m2026-12-26T19:42:35.868546Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Prepared heartbeat payload. [3mpayload[0m[2m=[0mObject {"category": String("coding"), "editor": String("Helix"), "editor_version": String("25.07.1 (ffcec2ed)"), "entity": String("/Users/jasonjurotich/Library/Application Support/rumouse/config.toml"), "hostname": String("192.168.0.130"), "is_write": Bool(true), "language": String("Rust"), "machine_name_once": String("192.168.0.130"), "plugin": String("helix-wakatime/0.1.0"), "project": String("full_rust_terminal_config_private"), "time": Number(1798314155.868512), "type": String("file")}
+[2m2026-12-26T19:42:35.868553Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m DEBUG this is user_agent "wakatime/0.1.0 (macos) Helix/25.07.1 (ffcec2ed) helix-wakatime/0.1.0"
+[2m2026-12-26T19:42:35.868575Z[0m [34mDEBUG[0m [2mwakatimehelix::waka[0m[2m:[0m Added X-Machine-Name header: 192.168.0.130
+[2m2026-12-26T19:42:35.958497Z[0m [33m WARN[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat skipped by API (Status: 202): {"id": "00000000-0000-4000-a000-000000000000", "skip": "Too many duplicate heartbeats."}
+[2m2026-12-26T19:42:35.958514Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Heartbeat sent successfully for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
+[2m2026-12-26T19:42:35.958518Z[0m [32m INFO[0m [2mwakatimehelix::waka[0m[2m:[0m WakaTime: Event handling completed for file:///Users/jasonjurotich/Library/Application%20Support/rumouse/config.toml
