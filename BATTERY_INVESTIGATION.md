@@ -69,6 +69,9 @@ are BLE peripherals (branch `dongle`, `DONGLE.md`).
   inside; runs without any Claude session, catches up right after Mac sleep).
   Installation needs the owner to run the command (agent was not allowed to
   install a LaunchAgent).
+  Since 2026-12-26 it also saves `keyboard-journal.csv` next to it, if the XIAO
+  keeps a journal (our Rust firmware; ZMK does not answer): per connection the
+  silence before, signal, time until keys work and time of the first key.
 - Older logs: `~/Documents/zmk-workspace/battery-log.csv` (time,left,right;
   `0%` rows = not connected), `~/Documents/zmk-workspace/diag-log.txt`.
 
