@@ -9,6 +9,7 @@
 //!   interval_ms, latency, timeout_ms; then L_rssi_dbm, R_rssi_dbm (since
 //!   2026-11-29; a file header written before that lacks these two names)
 //! A row with `no-dongle` = the XIAO was not on USB (or the Mac had no USB).
+//! With the Rust firmware also `keyboard-journal.csv` next to it (../journal.rs).
 //! Battery-drain investigation: BATTERY_INVESTIGATION.md.
 
 #[path = "../diag.rs"]
@@ -16,6 +17,8 @@
 mod diag;
 #[path = "../dongle_query.rs"]
 mod dongle_query;
+#[path = "../journal.rs"]
+mod journal;
 
 use std::fs::OpenOptions;
 use std::io::Write;
@@ -99,5 +102,9 @@ fn main() {
   if let Err(e) = writeln!(f, "{row}") {
     eprintln!("zmk-battery-log: write failed: {e}");
     std::process::exit(1);
+  }
+  let journal = path.with_file_name("keyboard-journal.csv");
+  if let Err(e) = journal::save("Corne MIDI", &journal) {
+    eprintln!("zmk-battery-log: journal: {e}");
   }
 }
