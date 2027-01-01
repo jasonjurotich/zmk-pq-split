@@ -13,8 +13,10 @@ use crate::dongle_query::{self, QueryError};
 
 const HEADER: &str = "time,half,now_mv,before_sleep_mv,after_sleep_mv,wakes,\
 resets,awake_s,alone_s,key_down_ms,presses,sends,busy,answers,strong,\
-sending_ms,receiving_ms";
-const FIELDS: usize = 15;
+sending_ms,receiving_ms,processor_ms,sleeps_mv";
+const FIELDS: usize = 17;
+/// The first version, of 2027-01-01: without the processor and the sum of sleeps.
+const FIELDS_BEFORE: usize = 15;
 const HALVES: [(&str, u8); 2] = [("left", 0x36), ("right", 0x38)];
 
 /// Half by the kind of the answer, and its numbers; none before it reported.
@@ -26,7 +28,7 @@ fn parse(msg: &[u8]) -> Option<Answer> {
     .strip_suffix(&[0xF7])?;
   let (&kind, body) = body.split_first()?;
   let (numbers, rest) = body.as_chunks::<5>();
-  let fits = numbers.is_empty() || numbers.len() == FIELDS;
+  let fits = [0, FIELDS_BEFORE, FIELDS].contains(&numbers.len());
   if !HALVES.iter().any(|h| h.1 + 1 == kind) || !rest.is_empty() || !fits {
     return None;
   }
@@ -35,7 +37,10 @@ fn parse(msg: &[u8]) -> Option<Answer> {
 }
 
 fn row(half: &str, numbers: &[u32]) -> String {
-  let numbers: Vec<_> = numbers.iter().map(u32::to_string).collect();
+  let numbers: Vec<_> = numbers
+    .iter()
+    .map(|n| n.cast_signed().to_string())
+    .collect();
   format!("{half},{}", numbers.join(","))
 }
 
@@ -96,6 +101,13 @@ mod tests {
     assert!(is_known(&text, "right", &row));
     assert!(!is_known(&text, "left", &row));
     assert_eq!(parse(&[0xF0, 0x7D, 0x5A, 0x37, 0xF7]), Some((0x37, vec![])));
+    let old = [
+      &[0xF0, 0x7D, 0x5A, 0x37][..],
+      &[0; 5 * FIELDS_BEFORE],
+      &[0xF7],
+    ];
+    let (_, numbers) = parse(&old.concat()).unwrap();
+    assert_eq!(numbers.len(), FIELDS_BEFORE);
     msg[3] = 0x35;
     assert!(parse(&msg).is_none(), "an answer to something else");
   }
